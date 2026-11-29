@@ -45,7 +45,7 @@ for n in sorted(set(font_files)):
 if re.search(r"fonts\.(googleapis|gstatic)\.com", (APP / "index.html").read_text()): problems.append("index.html still loads Google Fonts")
 # Privacy scan (since 2026-10-21): the published folder must hold only site files. No email addresses,
 # rights tables, permission letters or trackers, and only the file types the site uses.
-ALLOWED_TYPES = {".html", ".css", ".js", ".json", ".svg", ".mp3", ".woff2", ".txt", ".md"}
+ALLOWED_TYPES = {".html", ".css", ".js", ".json", ".svg", ".mp3", ".woff2", ".txt", ".md", ".xml"}   # .xml: sitemap.xml (2026-11-29)
 BLOCKED_NAMES = re.compile(r"(rights|permission|tracker|letter|email|valko|\.eml$|\.csv$|\.xlsx?$|\.docx?$|\.pdf$)", re.I)
 EMAIL = re.compile(rb"[A-Za-z0-9._%+-]+@[A-Za-z0-9-]+(?:\.[A-Za-z0-9-]+)*\.[A-Za-z]{2,}")
 # Allowlist (2026-11-16, approved by Bill): the project's public contact address may appear, but only in
@@ -60,7 +60,7 @@ for f in sorted(APP.rglob("*")):
         if not f.read_bytes()[:4] == IMAGE_FILES[rel]: problems.append(f"texture is not the expected image type: {rel}")
     elif f.suffix.lower() not in ALLOWED_TYPES and rel != "_headers": problems.append(f"file type not allowed in the published folder: {rel}")
     if BLOCKED_NAMES.search(f.name) and not rel.startswith("vendor/"): problems.append(f"private-looking file in the published folder: {rel}")
-    if f.suffix.lower() in {".html", ".css", ".js", ".json", ".svg", ".txt", ".md"}:
+    if f.suffix.lower() in {".html", ".css", ".js", ".json", ".svg", ".txt", ".md", ".xml"}:
         for m in EMAIL.findall(f.read_bytes()):
             if rel in ALLOWED_EMAILS.get(m.lower(), ()): continue
             problems.append(f"email address in {rel}: {m.decode(errors='replace')}")
@@ -129,7 +129,10 @@ for js_file in sorted(APP.glob("*.js")):
         if re.search(pat, src): problems.append(f"{js_file.name} {what}")
     for host in set(re.findall(r"https?://([A-Za-z0-9.-]+)", src)):
         if host not in JS_HOSTS and not host.endswith(".archive.org"): problems.append(f"{js_file.name} names an outside host: {host}")
+# Search engines (2026-11-29): the one canonical link to the site's own address is the only off-site address allowed in a tag.
+CANONICAL = '<link rel="canonical" href="https://historicshortwave.org/">'
 for tag in re.findall(r"<(?:script|link|img|iframe|audio|video|source|embed|object|track)\b[^>]*>", html, re.I):
+    if tag == CANONICAL: continue
     for attr in re.findall(r"\b(?:src|href|data)\s*=\s*[\"']([^\"']*)", tag):
         if not (attr.startswith("./") or re.match(r"^[A-Za-z0-9_][\w./-]*$", attr)): problems.append(f"index.html loads a file that is not on the site: {tag[:90]}")
 # Review 2026-11 F11: stylesheets, inline code, referenced files, SVG files and station names (owner rule 3).
@@ -179,7 +182,7 @@ if release_mode:
 # Preview-only copy (D2, approved by Bill 2026-11-19): the Perplexity preview host needs https://sites.pplx.app in the
 # security rule; a publishable folder must never carry it, in the page, in _headers or in any other site file.
 for f in sorted(APP.rglob("*")):
-    if f.is_file() and (f.suffix.lower() in {".html", ".css", ".js", ".json", ".svg", ".txt", ".md"} or f.name == "_headers"):
+    if f.is_file() and (f.suffix.lower() in {".html", ".css", ".js", ".json", ".svg", ".txt", ".md", ".xml"} or f.name == "_headers"):
         if b"sites.pplx.app" in f.read_bytes(): problems.append(f"preview-only host sites.pplx.app in {f.relative_to(APP)} (this is the preview copy, not a publishable package)")
 print("\n".join(problems) if problems else f"PUBLISH READY: no placeholders; {len(names)} seasonal noise files are real MP3s; {len(set(font_files))} font files are real WOFF2; privacy scan clean; security rule matches the approved archives; no typed input" + ("; release data holds only receiver fields; headers match the page" if release_mode else "") + "; no unsafe code or outside loads")
 sys.exit(1 if problems else 0)
