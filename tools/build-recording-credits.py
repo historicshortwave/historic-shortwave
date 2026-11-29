@@ -64,6 +64,9 @@ OVERRIDES = {
     # ("Many thanks to SRAA contributor, Greg Shoom") and the item text ("Recorded ... Kingston, Ontario") agree.
     (49, "49M-0168"): ("Recorded by Greg Shoom", "SRAA copy credits Greg Shoom; Archive.org uploader name Wireless Static"),
     (49, "49M-0170"): ("Recorded by Greg Shoom", "SRAA copy credits Greg Shoom; Archive.org uploader name Wireless Static"),
+    # SRAA post (third person) under the byline Richard Langley; it gives the reception place (Hanwell, New Brunswick)
+    # and receiver but does not say who recorded it. Credit added 2026-11-29 at Bill's request.
+    (49, "49M-0076"): ("Shared by Richard Langley", "SRAA post byline Richard Langley; the post does not name the recordist"),
     # Uploader-only item, no creator.
     (49, "49M-0074"): ("Recordist not named by the source", "Archive.org item uploaded by La Galena del Sur; no creator"),
 }
