@@ -1,6 +1,7 @@
 # Third-party material
 
-These files are not covered by the MIT License in `LICENSE`. Each remains
+These files are not covered by the MIT License in `LICENSE` (see
+`LICENSING.md`). Each remains
 under the license shown.
 
 | Material | Location | License | Credit |
