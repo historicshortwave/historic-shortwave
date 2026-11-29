@@ -30,6 +30,12 @@ def grab(text, pattern, what):
 if OUT.exists(): shutil.rmtree(OUT)
 shutil.copytree(SRC, OUT, ignore=shutil.ignore_patterns("style.css", "faceplate-grey.css"))
 for name in ("face.css", "site.css", "face-release.css", "face.js", "toggle-drawing.js"): shutil.copy(OV / name, OUT / name)
+# Search engines (2026-11-29): robots.txt and sitemap.xml for historicshortwave.org, and _headers rules that serve them
+# with fixed types. Placed after the /* rule so they add to it; nothing here sets noindex or X-Robots-Tag.
+for name in ("robots.txt", "sitemap.xml"): shutil.copy(OV / name, OUT / name)
+with open(OUT / "_headers", "a", encoding="utf-8") as h:
+    h.write("\n/robots.txt\n  Content-Type: text/plain; charset=utf-8\n  Cache-Control: no-cache\n"
+            "/sitemap.xml\n  Content-Type: application/xml; charset=utf-8\n  Cache-Control: no-cache\n")
 shutil.copytree(OV / "textures", OUT / "textures")
 for f in (OV / "fonts").iterdir(): shutil.copy(f, OUT / "vendor" / "fonts" / f.name)
 
