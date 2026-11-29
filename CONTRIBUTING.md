@@ -42,5 +42,5 @@ build scripts in `tools/`.
 ## Licensing of contributions
 
 By submitting a pull request, you agree that your contribution is licensed
-under the MIT License, as described in `LICENSE`, or under CC BY 4.0 if it changes
+under the MIT License in `LICENSE`, as described in `LICENSING.md`, or under CC BY 4.0 if it changes
 the receiver face files listed in `ASSETS.md`.
