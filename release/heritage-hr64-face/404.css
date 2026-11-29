@@ -1,0 +1,11 @@
+/* Historic Shortwave not-found page (2026-11-29). Paths are absolute because this page is served at any missing address. */
+html,body{margin:0}
+body{min-height:100vh;display:flex;align-items:center;justify-content:center;background:#efece4;color:#282c29;
+  font:1.0625rem/1.55 "Archivo",Arial,sans-serif;-webkit-font-smoothing:antialiased}
+main{max-width:34rem;padding:2rem 1.5rem}
+.code{margin:0 0 .5rem;font:500 .8125rem "IBM Plex Mono",monospace;letter-spacing:.1em;color:#62655e}
+h1{margin:0 0 .75rem;font-size:clamp(1.75rem,5vw,2.5rem);line-height:1.15}
+p{margin:0 0 1rem}
+a{color:#80552a;font-weight:600}
+a:hover{color:#654120}
+a:focus-visible{outline:2px solid #282c29;outline-offset:3px}

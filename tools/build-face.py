@@ -33,6 +33,9 @@ for name in ("face.css", "site.css", "face-release.css", "face.js", "toggle-draw
 # Search engines (2026-11-29): robots.txt and sitemap.xml for historicshortwave.org, and _headers rules that serve them
 # with fixed types. Placed after the /* rule so they add to it; nothing here sets noindex or X-Robots-Tag.
 for name in ("robots.txt", "sitemap.xml"): shutil.copy(OV / name, OUT / name)
+# Not-found page (2026-11-29): a top-level 404.html turns off Cloudflare Pages' fallback to index.html, so a missing
+# address answers 404 with this page instead of the receiver.
+for name in ("404.html", "404.css"): shutil.copy(OV / name, OUT / name)
 with open(OUT / "_headers", "a", encoding="utf-8") as h:
     h.write("\n/robots.txt\n  Content-Type: text/plain; charset=utf-8\n  Cache-Control: no-cache\n"
             "/sitemap.xml\n  Content-Type: application/xml; charset=utf-8\n  Cache-Control: no-cache\n")
