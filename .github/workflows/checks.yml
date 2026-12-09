@@ -37,6 +37,7 @@ jobs:
           HR64_APP=release/heritage-hr64-face python3 tools/check-publish-ready.py
           HR64_APP=release/heritage-hr64 python3 tools/check-publish-ready.py
           HR64_APP=release/heritage-hr64-face python3 tools/test-publish-check.py
+          python3 tools/test-docs.py
 
       - name: Release folders match their sources
         run: |

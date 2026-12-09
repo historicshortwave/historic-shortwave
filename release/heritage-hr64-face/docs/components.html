@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>System components — Historic Shortwave documentation</title>
+<meta name="description" content="Index of the modules, data files and pages that make up the site.">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../vendor/fonts/fonts.css">
+<link rel="stylesheet" href="docs.css">
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+<header class="header">
+  <a class="brand" href="index.html"><img src="../favicon.svg" width="34" height="34" alt=""><span class="brand-text"><span class="brand-name">Historic Shortwave</span><span class="brand-tag">Project documentation</span></span></a>
+  <nav class="header-links" aria-label="Project links"><a class="back" href="../">Back to the receiver</a><a class="ext" href="https://historicshortwave.org/" target="_blank" rel="noopener">Official site</a><a class="ext" href="https://github.com/historicshortwave/historic-shortwave" target="_blank" rel="noopener">GitHub</a></nav>
+</header>
+<div class="shell">
+<nav class="sidebar" aria-label="Documentation">
+<h2>Navigation</h2><ul><li><a href="index.html">Main page</a></li><li><a href="overview.html">About the project</a></li><li><a href="components.html" class="cur" aria-current="page">System components</a></li><li><a href="glossary.html">Glossary</a></li></ul>
+<h2>Architecture</h2><ul><li><a href="architecture.html">Architecture</a></li><li><a href="build.html">Build and release</a></li><li><a href="testing.html">Testing and CI</a></li><li><a href="security.html">Security and privacy</a></li></ul>
+<h2>Components</h2><ul><li><a href="receiver-face.html">Receiver face</a></li><li><a href="tuning-engine.html">Tuning engine</a></li><li><a href="catalogs.html">Band catalogs</a></li><li><a href="reveal-map.html">Reveal map</a></li><li><a href="seasonal-noise.html">Seasonal noise</a></li><li><a href="credits.html">Recording credits</a></li></ul>
+<h2>Archive</h2><ul><li><a href="audio-archive.html">Audio archive scope</a></li><li><a href="bands.html">Band plan</a></li><li><a href="contributing.html">Contributing</a></li><li><a href="history.html">Project history</a></li><li><a href="licensing.html">Licensing</a></li></ul>
+<h2>Project links</h2><ul><li><a href="../">Back to the receiver</a></li><li><a class="ext" href="https://historicshortwave.org/" target="_blank" rel="noopener">Official web page</a></li><li><a class="ext" href="https://github.com/historicshortwave/historic-shortwave" target="_blank" rel="noopener">GitHub repository</a></li><li><a class="ext" href="https://github.com/historicshortwave/historic-shortwave/issues" target="_blank" rel="noopener">Issues</a></li><li><a class="ext" href="https://github.com/historicshortwave/historic-shortwave/pulls" target="_blank" rel="noopener">Pull requests</a></li><li><a class="ext" href="https://github.com/historicshortwave/historic-shortwave/actions" target="_blank" rel="noopener">Checks runs</a></li></ul>
+</nav>
+<main id="content">
+<nav class="tabs" aria-label="Page tabs"><div><span class="on">Article</span><a class="ext opt" href="https://github.com/historicshortwave/historic-shortwave/issues" target="_blank" rel="noopener">Discussion</a></div><div><span class="on">Read</span><a class="ext" href="https://github.com/historicshortwave/historic-shortwave" target="_blank" rel="noopener">View source</a><a class="ext opt" href="https://github.com/historicshortwave/historic-shortwave/commits/main" target="_blank" rel="noopener">History</a></div></nav><h1 class="page-title">System components</h1><div class="from">From the Historic Shortwave documentation</div><article><p class="lead">This article lists the <b>system components</b> of the published release (<code>release/heritage-hr64-face/</code>). Each has its own article where noted.</p>
+<details class="toc" open><summary>Contents</summary><ol><li><a href="#scripts">Scripts</a></li><li><a href="#data">Data files</a></li><li><a href="#pages">Pages and assets</a></li><li><a href="#external-links">External links</a></li></ol></details>
+<h2 id="scripts">Scripts</h2>
+<div class="tablewrap"><table class="wikitable">
+  <tr><th>File</th><th>Role</th><th>Article</th></tr>
+  <tr><td><a class="ext" href="https://github.com/historicshortwave/historic-shortwave/blob/main/release/heritage-hr64-face/app.js" target="_blank" rel="noopener"><code>app.js</code></a></td><td>Receiver logic: bands, tuning state, catalog loading, archive playback, loop, seasonal static, status words, screen-reader values.</td><td><a href="tuning-engine.html">Tuning engine</a></td></tr>
+  <tr><td><a class="ext" href="https://github.com/historicshortwave/historic-shortwave/blob/main/release/heritage-hr64-face/catalog.js" target="_blank" rel="noopener"><code>catalog.js</code></a></td><td>Groups recordings by frequency and computes capture windows.</td><td><a href="catalogs.html">Band catalogs</a></td></tr>
+  <tr><td><a class="ext" href="https://github.com/historicshortwave/historic-shortwave/blob/main/release/heritage-hr64-face/face.js" target="_blank" rel="noopener"><code>face.js</code></a></td><td>Draws the 3D face, knobs and dial; MAIN TUNING pointer feel.</td><td><a href="receiver-face.html">Receiver face</a></td></tr>
+  <tr><td><a class="ext" href="https://github.com/historicshortwave/historic-shortwave/blob/main/release/heritage-hr64-face/toggle-drawing.js" target="_blank" rel="noopener"><code>toggle-drawing.js</code></a></td><td>Draws the bat-handle power toggle (Rev 3a).</td><td><a href="receiver-face.html">Receiver face</a></td></tr>
+  <tr><td><a class="ext" href="https://github.com/historicshortwave/historic-shortwave/blob/main/release/heritage-hr64-face/reveal-map.js" target="_blank" rel="noopener"><code>reveal-map.js</code></a></td><td>Draws the station locator map on reveal.</td><td><a href="reveal-map.html">Reveal map</a></td></tr>
+  <tr><td><a class="ext" href="https://github.com/historicshortwave/historic-shortwave/blob/main/release/heritage-hr64-face/seasonal-noise.js" target="_blank" rel="noopener"><code>seasonal-noise.js</code></a></td><td>Chooses static bed, level and crash rate by season; computes mix gain.</td><td><a href="seasonal-noise.html">Seasonal noise</a></td></tr>
+</table></div>
+<h2 id="data">Data files</h2>
+<div class="tablewrap"><table class="wikitable">
+  <tr><th>File</th><th>Contents</th><th>Article</th></tr>
+  <tr><td><code>band-90m.json</code>, <code>band-60m.json</code>, <code>band-49m.json</code></td><td>Band limits, counts and one record per recording.</td><td><a href="catalogs.html">Band catalogs</a></td></tr>
+  <tr><td><code>credits.json</code></td><td>670 credit entries: credit line, source path and license.</td><td><a href="credits.html">Recording credits</a></td></tr>
+  <tr><td><code>geo/reveal-geography.json</code></td><td>670 locator entries: country or region, date basis, confidence, highlight IDs.</td><td><a href="reveal-map.html">Reveal map</a></td></tr>
+  <tr><td><code>geo/period-borders-1969-1992.json</code></td><td>Period country borders derived from CShapes 2.0.</td><td><a href="reveal-map.html">Reveal map</a></td></tr>
+  <tr><td><code>geo/reveal-regions.json</code></td><td>Sub-national regions derived from Natural Earth 5.1.1.</td><td><a href="reveal-map.html">Reveal map</a></td></tr>
+  <tr><td><code>audio/seasonal/</code></td><td>Static beds and crash samples with <code>manifest.json</code>.</td><td><a href="seasonal-noise.html">Seasonal noise</a></td></tr>
+</table></div>
+<h2 id="pages">Pages and assets</h2>
+<div class="tablewrap"><table class="wikitable">
+  <tr><th>File</th><th>Role</th></tr>
+  <tr><td><code>index.html</code></td><td>The receiver page, built from <code>tools/face-overlay/index.template.html</code>.</td></tr>
+  <tr><td><code>about.html</code>, <code>field-notes.html</code> (overlay)</td><td>About dialog and Field Notes / How to Listen dialog, merged into the page at build time.</td></tr>
+  <tr><td><code>404.html</code>, <code>404.css</code></td><td>Not-found page so missing addresses return 404.</td></tr>
+  <tr><td><code>robots.txt</code>, <code>sitemap.xml</code></td><td>Search engine discovery.</td></tr>
+  <tr><td><code>face.css</code>, <code>face-release.css</code>, <code>site.css</code>, <code>textures/</code></td><td>Face styling and procedurally generated cabinet, panel and desk textures.</td></tr>
+  <tr><td><code>vendor/</code></td><td>d3-array, d3-geo and self-hosted fonts (Archivo, IBM Plex Mono, Barlow Semi Condensed).</td></tr>
+  <tr><td><code>_headers</code></td><td>Cloudflare security and cache headers. See <a href="security.html">Security and privacy</a>.</td></tr>
+  <tr><td><code>favicon.svg</code></td><td>Project icon (trademark; not covered by the code licenses).</td></tr>
+</table></div>
+<h2 id="external-links">External links</h2><ul><li><a class="ext" href="https://historicshortwave.org/" target="_blank" rel="noopener">Historic Shortwave</a>, the official web page</li><li><a class="ext" href="https://github.com/historicshortwave/historic-shortwave" target="_blank" rel="noopener">historicshortwave/historic-shortwave</a> on GitHub</li></ul><nav class="navbox" aria-label="Historic Shortwave topics"><div class="nh">Historic Shortwave</div><div class="row"><div>Project</div><div><a href="overview.html">Overview</a><a href="history.html">History</a><a href="workflow.html">Workflow</a><a href="contributing.html">Contributing</a><a href="licensing.html">Licensing</a></div></div><div class="row"><div>Architecture</div><div><a href="architecture.html">Architecture</a><a href="components.html">Components</a><a href="build.html">Build and release</a><a href="testing.html">Testing and CI</a><a href="security.html">Security</a></div></div><div class="row"><div>Components</div><div><a href="receiver-face.html">Receiver face</a><a href="tuning-engine.html">Tuning engine</a><a href="catalogs.html">Band catalogs</a><a href="reveal-map.html">Reveal map</a><a href="seasonal-noise.html">Seasonal noise</a><a href="credits.html">Credits</a></div></div><div class="row"><div>Archive</div><div><a href="audio-archive.html">Audio archive scope</a><a href="bands.html">Band plan</a><a href="glossary.html">Glossary</a></div></div><div class="row"><div>External</div><div><a class="ext" href="https://historicshortwave.org/" target="_blank" rel="noopener">historicshortwave.org</a><a class="ext" href="https://github.com/historicshortwave/historic-shortwave" target="_blank" rel="noopener">GitHub repository</a></div></div></nav><div class="catlinks">Categories: <span>Architecture</span></div><div class="lastmod">Generated from the repository by tools/build-docs.py.</div></article>
+</main>
+</div>
+<footer class="site">
+  <p>Historic Shortwave documentation, generated from the <a class="ext" href="https://github.com/historicshortwave/historic-shortwave" target="_blank" rel="noopener">historicshortwave/historic-shortwave</a> repository. Code is MIT licensed; see <a class="ext" href="https://github.com/historicshortwave/historic-shortwave/blob/main/LICENSING.md" target="_blank" rel="noopener">LICENSING.md</a> for everything else.</p>
+  <p>Receiver face design by William J. Martin, from Historic Shortwave, licensed under <a class="ext" href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>. Recordings remain the property of their recordists and sources. Station names and trademarks belong to their owners.</p>
+  <ul><li><a href="../">Receiver</a></li><li><a class="ext" href="https://historicshortwave.org/" target="_blank" rel="noopener">historicshortwave.org</a></li><li><a class="ext" href="https://github.com/historicshortwave/historic-shortwave" target="_blank" rel="noopener">GitHub repository</a></li></ul>
+</footer>
+</body>
+</html>

@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Build and release — Historic Shortwave documentation</title>
+<meta name="description" content="Running locally, rebuilding the release folders and publishing.">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../vendor/fonts/fonts.css">
+<link rel="stylesheet" href="docs.css">
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+<header class="header">
+  <a class="brand" href="index.html"><img src="../favicon.svg" width="34" height="34" alt=""><span class="brand-text"><span class="brand-name">Historic Shortwave</span><span class="brand-tag">Project documentation</span></span></a>
+  <nav class="header-links" aria-label="Project links"><a class="back" href="../">Back to the receiver</a><a class="ext" href="https://historicshortwave.org/" target="_blank" rel="noopener">Official site</a><a class="ext" href="https://github.com/historicshortwave/historic-shortwave" target="_blank" rel="noopener">GitHub</a></nav>
+</header>
+<div class="shell">
+<nav class="sidebar" aria-label="Documentation">
+<h2>Navigation</h2><ul><li><a href="index.html">Main page</a></li><li><a href="overview.html">About the project</a></li><li><a href="components.html">System components</a></li><li><a href="glossary.html">Glossary</a></li></ul>
+<h2>Architecture</h2><ul><li><a href="architecture.html">Architecture</a></li><li><a href="build.html" class="cur" aria-current="page">Build and release</a></li><li><a href="testing.html">Testing and CI</a></li><li><a href="security.html">Security and privacy</a></li></ul>
+<h2>Components</h2><ul><li><a href="receiver-face.html">Receiver face</a></li><li><a href="tuning-engine.html">Tuning engine</a></li><li><a href="catalogs.html">Band catalogs</a></li><li><a href="reveal-map.html">Reveal map</a></li><li><a href="seasonal-noise.html">Seasonal noise</a></li><li><a href="credits.html">Recording credits</a></li></ul>
+<h2>Archive</h2><ul><li><a href="audio-archive.html">Audio archive scope</a></li><li><a href="bands.html">Band plan</a></li><li><a href="contributing.html">Contributing</a></li><li><a href="history.html">Project history</a></li><li><a href="licensing.html">Licensing</a></li></ul>
+<h2>Project links</h2><ul><li><a href="../">Back to the receiver</a></li><li><a class="ext" href="https://historicshortwave.org/" target="_blank" rel="noopener">Official web page</a></li><li><a class="ext" href="https://github.com/historicshortwave/historic-shortwave" target="_blank" rel="noopener">GitHub repository</a></li><li><a class="ext" href="https://github.com/historicshortwave/historic-shortwave/issues" target="_blank" rel="noopener">Issues</a></li><li><a class="ext" href="https://github.com/historicshortwave/historic-shortwave/pulls" target="_blank" rel="noopener">Pull requests</a></li><li><a class="ext" href="https://github.com/historicshortwave/historic-shortwave/actions" target="_blank" rel="noopener">Checks runs</a></li></ul>
+</nav>
+<main id="content">
+<nav class="tabs" aria-label="Page tabs"><div><span class="on">Article</span><a class="ext opt" href="https://github.com/historicshortwave/historic-shortwave/issues" target="_blank" rel="noopener">Discussion</a></div><div><span class="on">Read</span><a class="ext" href="https://github.com/historicshortwave/historic-shortwave/blob/main/tools/build-face.py" target="_blank" rel="noopener">View source</a><a class="ext opt" href="https://github.com/historicshortwave/historic-shortwave/commits/main" target="_blank" rel="noopener">History</a></div></nav><h1 class="page-title">Build and release</h1><div class="from">From the Historic Shortwave documentation</div><article><p class="lead">The <b>build and release</b> process regenerates the published folder from sources and uploads it to hosting. Both build scripts use only the Python standard library.<sup class="ref"><a href="#ref-1">[1]</a></sup></p>
+<details class="toc" open><summary>Contents</summary><ol><li><a href="#local">Running locally</a></li><li><a href="#rebuild">Rebuilding</a></li><li><a href="#data-tools">Data tools</a></li><li><a href="#publish">Publishing</a></li><li><a href="#references">References</a></li><li><a href="#external-links">External links</a></li></ol></details>
+<h2 id="local">Running locally</h2>
+<p>The published site needs only a static file server. With Python 3:<sup class="ref"><a href="#ref-1">[1]</a></sup></p>
+<pre><code>cd release/heritage-hr64-face
+python3 -m http.server 8766</code></pre>
+<p>Then open <code>http://localhost:8766/</code>. Playback needs an internet connection, because recordings stream from archive.org.</p>
+<h2 id="rebuild">Rebuilding</h2>
+<pre><code>python3 tools/build-release.py
+python3 tools/build-face.py</code></pre>
+<p>Run them in this order. Afterward, <code>git status</code> should show no changes under <code>release/</code> unless a source file changed.<sup class="ref"><a href="#ref-1">[1]</a></sup> Do not edit release folders by hand.<sup class="ref"><a href="#ref-2">[2]</a></sup></p>
+<p>The last step of <code>tools/build-face.py</code> runs <code>tools/build-docs.py</code>, which turns the page sources in <code>tools/docs-overlay/</code> into these documentation pages at <code>release/heritage-hr64-face/docs/</code>. Counts in the text are read from the built catalogs, <code>credits.json</code> and the About window, so they follow the release.</p>
+<h2 id="data-tools">Data tools</h2>
+<p>Other scripts in <a class="ext" href="https://github.com/historicshortwave/historic-shortwave/tree/main/tools" target="_blank" rel="noopener"><code>tools/</code></a> rebuild catalogs, maps, credits and seasonal static from source data. Some need extra packages (<code>openpyxl</code>, <code>numpy</code>, <code>pyshp</code>) or <code>ffmpeg</code>, and some download source data. Each script’s opening comment says what it reads and writes.<sup class="ref"><a href="#ref-1">[1]</a></sup></p>
+<div class="tablewrap"><table class="wikitable">
+  <tr><th>Script</th><th>Produces</th></tr>
+  <tr><td><a class="ext" href="https://github.com/historicshortwave/historic-shortwave/blob/main/tools/build-band-catalog.py" target="_blank" rel="noopener"><code>tools/build-band-catalog.py</code></a></td><td>Band catalogs from research workbooks</td></tr>
+  <tr><td><a class="ext" href="https://github.com/historicshortwave/historic-shortwave/blob/main/tools/build-recording-credits.py" target="_blank" rel="noopener"><code>tools/build-recording-credits.py</code></a></td><td><code>credits.json</code></td></tr>
+  <tr><td><a class="ext" href="https://github.com/historicshortwave/historic-shortwave/blob/main/tools/build-reveal-geography.py" target="_blank" rel="noopener"><code>tools/build-reveal-geography.py</code></a></td><td>Reveal geography</td></tr>
+  <tr><td><a class="ext" href="https://github.com/historicshortwave/historic-shortwave/blob/main/tools/build-seasonal-noise.py" target="_blank" rel="noopener"><code>tools/build-seasonal-noise.py</code></a></td><td>Seasonal static files and manifest</td></tr>
+  <tr><td><a class="ext" href="https://github.com/historicshortwave/historic-shortwave/blob/main/tools/check-publish-ready.py" target="_blank" rel="noopener"><code>tools/check-publish-ready.py</code></a></td><td>Pre-publish check of a release folder</td></tr>
+</table></div>
+<h2 id="publish">Publishing</h2>
+<ol>
+  <li>Changes merge to <code>main</code> through a reviewed pull request (see <a href="workflow.html">Development workflow</a>).</li>
+  <li>CI confirms the committed <code>release/</code> folders match a fresh build.</li>
+  <li>The project owner uploads the whole <code>release/heritage-hr64-face/</code> folder to Cloudflare by hand.</li>
+</ol>
+<h2 id="references">References</h2>
+<ol class="refs">
+  <li id="ref-1"><a class="ext" href="https://github.com/historicshortwave/historic-shortwave/blob/main/README.md" target="_blank" rel="noopener">README.md</a>. Local run and build commands.</li>
+  <li id="ref-2"><a class="ext" href="https://github.com/historicshortwave/historic-shortwave/blob/main/CONTRIBUTING.md" target="_blank" rel="noopener">CONTRIBUTING.md</a>. Release folders are generated.</li>
+</ol>
+<h2 id="external-links">External links</h2><ul><li><a class="ext" href="https://historicshortwave.org/" target="_blank" rel="noopener">Historic Shortwave</a>, the official web page</li><li><a class="ext" href="https://github.com/historicshortwave/historic-shortwave" target="_blank" rel="noopener">historicshortwave/historic-shortwave</a> on GitHub</li></ul><nav class="navbox" aria-label="Historic Shortwave topics"><div class="nh">Historic Shortwave</div><div class="row"><div>Project</div><div><a href="overview.html">Overview</a><a href="history.html">History</a><a href="workflow.html">Workflow</a><a href="contributing.html">Contributing</a><a href="licensing.html">Licensing</a></div></div><div class="row"><div>Architecture</div><div><a href="architecture.html">Architecture</a><a href="components.html">Components</a><a href="build.html">Build and release</a><a href="testing.html">Testing and CI</a><a href="security.html">Security</a></div></div><div class="row"><div>Components</div><div><a href="receiver-face.html">Receiver face</a><a href="tuning-engine.html">Tuning engine</a><a href="catalogs.html">Band catalogs</a><a href="reveal-map.html">Reveal map</a><a href="seasonal-noise.html">Seasonal noise</a><a href="credits.html">Credits</a></div></div><div class="row"><div>Archive</div><div><a href="audio-archive.html">Audio archive scope</a><a href="bands.html">Band plan</a><a href="glossary.html">Glossary</a></div></div><div class="row"><div>External</div><div><a class="ext" href="https://historicshortwave.org/" target="_blank" rel="noopener">historicshortwave.org</a><a class="ext" href="https://github.com/historicshortwave/historic-shortwave" target="_blank" rel="noopener">GitHub repository</a></div></div></nav><div class="catlinks">Categories: <span>Build system</span><span>Operations</span></div><div class="lastmod">Generated from the repository by tools/build-docs.py.</div></article>
+</main>
+</div>
+<footer class="site">
+  <p>Historic Shortwave documentation, generated from the <a class="ext" href="https://github.com/historicshortwave/historic-shortwave" target="_blank" rel="noopener">historicshortwave/historic-shortwave</a> repository. Code is MIT licensed; see <a class="ext" href="https://github.com/historicshortwave/historic-shortwave/blob/main/LICENSING.md" target="_blank" rel="noopener">LICENSING.md</a> for everything else.</p>
+  <p>Receiver face design by William J. Martin, from Historic Shortwave, licensed under <a class="ext" href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>. Recordings remain the property of their recordists and sources. Station names and trademarks belong to their owners.</p>
+  <ul><li><a href="../">Receiver</a></li><li><a class="ext" href="https://historicshortwave.org/" target="_blank" rel="noopener">historicshortwave.org</a></li><li><a class="ext" href="https://github.com/historicshortwave/historic-shortwave" target="_blank" rel="noopener">GitHub repository</a></li></ul>
+</footer>
+</body>
+</html>

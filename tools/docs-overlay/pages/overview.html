@@ -1,0 +1,52 @@
+<!-- title: Historic Shortwave
+     summary: Overview of the project: purpose, scope, design and access.
+     categories: Project, Web applications, Shortwave radio -->
+<table class="infobox">
+  <caption>Historic Shortwave</caption>
+  <tr><td colspan="2" class="img"><img src="receiver-face.jpg" alt="The Historic Shortwave receiver face" width="284" height="178"><div class="cap">The receiver face in standby on the 60 meter band at 4900 KC. Receiver face design by William J. Martin, from Historic Shortwave, licensed under CC BY 4.0.</div></td></tr>
+  <tr><td colspan="2" class="sect">General</td></tr>
+  <tr><th>Type</th><td>Static web application; simulated receiver</td></tr>
+  <tr><th>Creator</th><td>William J. (Bill) Martin, WPE3HZI</td></tr>
+  <tr><th>Website</th><td><a class="ext" href="https://historicshortwave.org/" target="_blank" rel="noopener">historicshortwave.org</a></td></tr>
+  <tr><th>Repository</th><td><a class="ext" href="https://github.com/historicshortwave/historic-shortwave" target="_blank" rel="noopener">historicshortwave/<wbr>historic-shortwave</a></td></tr>
+  <tr><th>Release build</th><td><code>heritage-hr64-face</code></td></tr>
+  <tr><td colspan="2" class="sect">Collection</td></tr>
+  <tr><th>Recordings</th><td>{{TOTAL}}</td></tr>
+  <tr><th>Era</th><td>1969–1992</td></tr>
+  <tr><th>Bands</th><td>90 m, 60 m, 49 m</td></tr>
+  <tr><th>Audio host</th><td>Internet Archive (archive.org)</td></tr>
+  <tr><td colspan="2" class="sect">Technical</td></tr>
+  <tr><th>Languages</th><td>HTML, CSS, JavaScript; Python build tools</td></tr>
+  <tr><th>Dependencies</th><td>d3-array, d3-geo (vendored)</td></tr>
+  <tr><th>Server code</th><td>None</td></tr>
+  <tr><th>License</th><td>MIT (code); CC BY 4.0 (receiver face)</td></tr>
+</table>
+<p class="lead"><b>Historic Shortwave</b> is a simulated shortwave receiver that plays archival broadcast recordings from 1969 to 1992 at the frequencies where they were originally heard.<sup class="ref"><a href="#ref-1">[1]</a></sup> A visitor tunes the 90, 60 and 49 meter bands, listens for a station identification, and then reveals the station’s name, location and recording credit. The project is non-commercial and was created by William J. Martin, a shortwave listener since the 1960s, who built it with the help of Anthropic’s Claude Opus 5.5 model.<sup class="ref"><a href="#ref-2">[2]</a></sup></p>
+<p>The site is a static web page with no server code. It sets no cookies, stores nothing in the browser and loads no third-party scripts. The recordings stream directly from the Internet Archive and are not included in the repository.<sup class="ref"><a href="#ref-1">[1]</a></sup><sup class="ref"><a href="#ref-4">[4]</a></sup></p>
+{{TOC}}
+<h2 id="purpose">Purpose</h2>
+<p>The creator describes the project as an attempt to bring back the experience of tuning across bands where “distant and exotic stations drifted in and out through the static.” Many of the domestic stations that once filled the tropical bands have since moved to FM or digital outlets, leaving those frequencies mostly quiet.<sup class="ref"><a href="#ref-2">[2]</a></sup></p>
+<h2 id="listening">Listening model</h2>
+<p>The receiver presents itself as a period instrument rather than a media player. Its BAND switch selects one of three ranges; MAIN TUNING moves across the dial with speed-sensitive feel; AF GAIN sets the level of band noise. When the dial lands on a frequency holding a recording, the listener can start playback, restart it or loop it. Playback never advances to another recording on its own.<sup class="ref"><a href="#ref-3">[3]</a></sup> A “reveal” step then shows the identification, a map of the transmitter’s country or region, and the recordist’s credit and license.</p>
+<p>The dial and S-meter indicate frequencies that hold recordings in the collection; they do not measure the strength of any station’s RF reception.<sup class="ref"><a href="#ref-3">[3]</a></sup></p>
+<h2 id="scope">Scope</h2>
+<p>The collection holds {{TOTAL}} recordings: {{N_90M}} on 90 meters, {{N_60M}} on 60 meters and {{N_49M}} on 49 meters. See <a href="audio-archive.html">Audio archive scope</a> for inclusion rules, sources and rights, and <a href="bands.html">Band plan</a> for dial ranges.</p>
+<h2 id="design">Design principles</h2>
+<ul>
+  <li><b>Static only.</b> Every page, catalog, map and noise file is a static asset; there is no backend, account or form.<sup class="ref"><a href="#ref-4">[4]</a></sup></li>
+  <li><b>Link, don’t host.</b> Broadcast recordings stay with their original hosts and are streamed under a Content Security Policy that allows media only from archive.org.<sup class="ref"><a href="#ref-5">[5]</a></sup></li>
+  <li><b>Generated releases.</b> The published folder is produced by build scripts from a development receiver and overlay files; it is never edited by hand. See <a href="build.html">Build and release</a>.</li>
+  <li><b>Period accuracy.</b> Kilocycle labels, period map borders and recording-era station data favor what a listener of the time would have seen.</li>
+</ul>
+<h2 id="access">Access</h2>
+<p>The receiver is available at <a class="ext" href="https://historicshortwave.org/" target="_blank" rel="noopener">historicshortwave.org</a>. Source code, data and tools are public at <a class="ext" href="https://github.com/historicshortwave/historic-shortwave" target="_blank" rel="noopener">github.com/historicshortwave/historic-shortwave</a>. The site can also be run locally with any static file server; see <a href="build.html">Build and release</a>.</p>
+<h2 id="see-also">See also</h2>
+<ul class="seealso"><li><a href="architecture.html">Architecture</a></li><li><a href="components.html">System components</a></li><li><a href="audio-archive.html">Audio archive scope</a></li><li><a href="licensing.html">Licensing</a></li></ul>
+<h2 id="references">References</h2>
+<ol class="refs">
+  <li id="ref-1"><a class="ext" href="https://github.com/historicshortwave/historic-shortwave/blob/main/README.md" target="_blank" rel="noopener">README.md</a>. Repository README.</li>
+  <li id="ref-2"><a class="ext" href="https://github.com/historicshortwave/historic-shortwave/blob/main/tools/face-overlay/about.html" target="_blank" rel="noopener">About the Historic Shortwave Project</a>. About dialog on the live site.</li>
+  <li id="ref-3"><a class="ext" href="https://github.com/historicshortwave/historic-shortwave/blob/main/tools/face-overlay/field-notes.html" target="_blank" rel="noopener">Field Notes / How to Listen</a>. Field notes dialog on the live site.</li>
+  <li id="ref-4"><a class="ext" href="https://github.com/historicshortwave/historic-shortwave/blob/main/SECURITY.md" target="_blank" rel="noopener">SECURITY.md</a>. Security policy.</li>
+  <li id="ref-5"><a class="ext" href="https://github.com/historicshortwave/historic-shortwave/blob/main/LICENSING.md" target="_blank" rel="noopener">LICENSING.md</a>. Licensing overview.</li>
+</ol>

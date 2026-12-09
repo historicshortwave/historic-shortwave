@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Testing and CI — Historic Shortwave documentation</title>
+<meta name="description" content="Data tests, browser tests, the pre-publish check and the Checks workflow.">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../vendor/fonts/fonts.css">
+<link rel="stylesheet" href="docs.css">
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+<header class="header">
+  <a class="brand" href="index.html"><img src="../favicon.svg" width="34" height="34" alt=""><span class="brand-text"><span class="brand-name">Historic Shortwave</span><span class="brand-tag">Project documentation</span></span></a>
+  <nav class="header-links" aria-label="Project links"><a class="back" href="../">Back to the receiver</a><a class="ext" href="https://historicshortwave.org/" target="_blank" rel="noopener">Official site</a><a class="ext" href="https://github.com/historicshortwave/historic-shortwave" target="_blank" rel="noopener">GitHub</a></nav>
+</header>
+<div class="shell">
+<nav class="sidebar" aria-label="Documentation">
+<h2>Navigation</h2><ul><li><a href="index.html">Main page</a></li><li><a href="overview.html">About the project</a></li><li><a href="components.html">System components</a></li><li><a href="glossary.html">Glossary</a></li></ul>
+<h2>Architecture</h2><ul><li><a href="architecture.html">Architecture</a></li><li><a href="build.html">Build and release</a></li><li><a href="testing.html" class="cur" aria-current="page">Testing and CI</a></li><li><a href="security.html">Security and privacy</a></li></ul>
+<h2>Components</h2><ul><li><a href="receiver-face.html">Receiver face</a></li><li><a href="tuning-engine.html">Tuning engine</a></li><li><a href="catalogs.html">Band catalogs</a></li><li><a href="reveal-map.html">Reveal map</a></li><li><a href="seasonal-noise.html">Seasonal noise</a></li><li><a href="credits.html">Recording credits</a></li></ul>
+<h2>Archive</h2><ul><li><a href="audio-archive.html">Audio archive scope</a></li><li><a href="bands.html">Band plan</a></li><li><a href="contributing.html">Contributing</a></li><li><a href="history.html">Project history</a></li><li><a href="licensing.html">Licensing</a></li></ul>
+<h2>Project links</h2><ul><li><a href="../">Back to the receiver</a></li><li><a class="ext" href="https://historicshortwave.org/" target="_blank" rel="noopener">Official web page</a></li><li><a class="ext" href="https://github.com/historicshortwave/historic-shortwave" target="_blank" rel="noopener">GitHub repository</a></li><li><a class="ext" href="https://github.com/historicshortwave/historic-shortwave/issues" target="_blank" rel="noopener">Issues</a></li><li><a class="ext" href="https://github.com/historicshortwave/historic-shortwave/pulls" target="_blank" rel="noopener">Pull requests</a></li><li><a class="ext" href="https://github.com/historicshortwave/historic-shortwave/actions" target="_blank" rel="noopener">Checks runs</a></li></ul>
+</nav>
+<main id="content">
+<nav class="tabs" aria-label="Page tabs"><div><span class="on">Article</span><a class="ext opt" href="https://github.com/historicshortwave/historic-shortwave/issues" target="_blank" rel="noopener">Discussion</a></div><div><span class="on">Read</span><a class="ext" href="https://github.com/historicshortwave/historic-shortwave/blob/main/.github/workflows/checks.yml" target="_blank" rel="noopener">View source</a><a class="ext opt" href="https://github.com/historicshortwave/historic-shortwave/commits/main" target="_blank" rel="noopener">History</a></div></nav><h1 class="page-title">Testing and CI</h1><div class="from">From the Historic Shortwave documentation</div><article><p class="lead">Historic Shortwave has three kinds of <b>tests</b>: Node.js data and logic tests, a pre-publish check of the release folder, and Playwright browser tests. A GitHub Actions workflow named <b>Checks</b> runs all but the browser tests on every push to <code>main</code> and every pull request.<sup class="ref"><a href="#ref-1">[1]</a></sup><sup class="ref"><a href="#ref-2">[2]</a></sup></p>
+<details class="toc" open><summary>Contents</summary><ol><li><a href="#data">Data and logic tests</a></li><li><a href="#prepublish">Pre-publish check</a></li><li><a href="#browser">Browser tests</a></li><li><a href="#ci">Checks workflow</a></li><li><a href="#references">References</a></li><li><a href="#external-links">External links</a></li></ol></details>
+<h2 id="data">Data and logic tests</h2>
+<p>These need Node.js 18 or later.<sup class="ref"><a href="#ref-1">[1]</a></sup></p>
+<pre><code>node tools/test-band-catalogs.cjs
+node tools/test-full-inventory.cjs
+node tools/test-reveal-geography.cjs
+node tools/test-seasonal-noise.cjs</code></pre>
+<h2 id="prepublish">Pre-publish check</h2>
+<p>Confirms a folder holds only site files: no stray email addresses or outside scripts, a security policy that matches the approved audio hosts, and self-hosted fonts.<sup class="ref"><a href="#ref-1">[1]</a></sup></p>
+<pre><code>HR64_APP=release/heritage-hr64-face python3 tools/check-publish-ready.py
+HR64_APP=release/heritage-hr64-face python3 tools/test-publish-check.py
+python3 tools/test-docs.py</code></pre>
+<p><code>tools/test-docs.py</code> checks these documentation pages: every internal link and anchor resolves, nothing is loaded from outside the site, there are no scripts, inline styles or email addresses, and every page links to the official web page and the repository.</p>
+<h2 id="browser">Browser tests</h2>
+<p>The <code>tools/test-*.py</code> scripts other than <code>test-publish-check.py</code> drive the page in Chromium through Playwright. Most test the release face when run with <code>HR64_APP=release/heritage-hr64-face</code>; each script’s opening comment gives its exact command.<sup class="ref"><a href="#ref-1">[1]</a></sup></p>
+<div class="tablewrap"><table class="wikitable">
+  <tr><th>Script</th><th>Area</th></tr>
+  <tr><td><a class="ext" href="https://github.com/historicshortwave/historic-shortwave/blob/main/tools/test-face.py" target="_blank" rel="noopener"><code>test-face.py</code></a></td><td>Receiver face</td></tr><tr><td><a class="ext" href="https://github.com/historicshortwave/historic-shortwave/blob/main/tools/test-band-switch.py" target="_blank" rel="noopener"><code>test-band-switch.py</code></a></td><td>BAND switch</td></tr><tr><td><a class="ext" href="https://github.com/historicshortwave/historic-shortwave/blob/main/tools/test-loop-recording.py" target="_blank" rel="noopener"><code>test-loop-recording.py</code></a></td><td>Loop rules</td></tr><tr><td><a class="ext" href="https://github.com/historicshortwave/historic-shortwave/blob/main/tools/test-static-playback.py" target="_blank" rel="noopener"><code>test-static-playback.py</code></a></td><td>Static and playback mix</td></tr><tr><td><a class="ext" href="https://github.com/historicshortwave/historic-shortwave/blob/main/tools/test-signal-outline.py" target="_blank" rel="noopener"><code>test-signal-outline.py</code></a></td><td>Signal indication</td></tr><tr><td><a class="ext" href="https://github.com/historicshortwave/historic-shortwave/blob/main/tools/test-reveal-map.py" target="_blank" rel="noopener"><code>test-reveal-map.py</code></a></td><td>Reveal map</td></tr><tr><td><a class="ext" href="https://github.com/historicshortwave/historic-shortwave/blob/main/tools/test-recording-credits.py" target="_blank" rel="noopener"><code>test-recording-credits.py</code></a></td><td>Credits on reveal</td></tr><tr><td><a class="ext" href="https://github.com/historicshortwave/historic-shortwave/blob/main/tools/test-security.py" target="_blank" rel="noopener"><code>test-security.py</code></a></td><td>Security headers and policy</td></tr><tr><td><a class="ext" href="https://github.com/historicshortwave/historic-shortwave/blob/main/tools/test-release.py" target="_blank" rel="noopener"><code>test-release.py</code></a></td><td>Release build</td></tr><tr><td><a class="ext" href="https://github.com/historicshortwave/historic-shortwave/blob/main/tools/test-release-fixes.py" target="_blank" rel="noopener"><code>test-release-fixes.py</code></a></td><td>Release regressions</td></tr>
+</table></div>
+<h2 id="ci">Checks workflow</h2>
+<p>The workflow runs on Ubuntu with Python 3.13 and Node.js 22, with read-only repository permissions. Its actions are pinned to full commit SHAs.<sup class="ref"><a href="#ref-2">[2]</a></sup><sup class="ref"><a href="#ref-3">[3]</a></sup></p>
+<ol>
+  <li><b>Data and logic tests</b>: the four Node.js tests above.</li>
+  <li><b>Pre-publish check</b>: on both release folders, plus the check’s own test.</li>
+  <li><b>Release folders match their sources</b>: reruns both build scripts and fails if <code>git status</code> shows any change under <code>release/</code>.</li>
+</ol>
+<h2 id="references">References</h2>
+<ol class="refs">
+  <li id="ref-1"><a class="ext" href="https://github.com/historicshortwave/historic-shortwave/blob/main/README.md" target="_blank" rel="noopener">README.md</a>. Tests and checks.</li>
+  <li id="ref-2"><a class="ext" href="https://github.com/historicshortwave/historic-shortwave/blob/main/.github/workflows/checks.yml" target="_blank" rel="noopener">.github/workflows/checks.yml</a>. Checks workflow.</li>
+  <li id="ref-3"><a class="ext" href="https://github.com/historicshortwave/historic-shortwave/pull/9" target="_blank" rel="noopener">Pull request #9</a>. Pin the GitHub Actions used by Checks to full commit SHAs.</li>
+</ol>
+<h2 id="external-links">External links</h2><ul><li><a class="ext" href="https://historicshortwave.org/" target="_blank" rel="noopener">Historic Shortwave</a>, the official web page</li><li><a class="ext" href="https://github.com/historicshortwave/historic-shortwave" target="_blank" rel="noopener">historicshortwave/historic-shortwave</a> on GitHub</li></ul><nav class="navbox" aria-label="Historic Shortwave topics"><div class="nh">Historic Shortwave</div><div class="row"><div>Project</div><div><a href="overview.html">Overview</a><a href="history.html">History</a><a href="workflow.html">Workflow</a><a href="contributing.html">Contributing</a><a href="licensing.html">Licensing</a></div></div><div class="row"><div>Architecture</div><div><a href="architecture.html">Architecture</a><a href="components.html">Components</a><a href="build.html">Build and release</a><a href="testing.html">Testing and CI</a><a href="security.html">Security</a></div></div><div class="row"><div>Components</div><div><a href="receiver-face.html">Receiver face</a><a href="tuning-engine.html">Tuning engine</a><a href="catalogs.html">Band catalogs</a><a href="reveal-map.html">Reveal map</a><a href="seasonal-noise.html">Seasonal noise</a><a href="credits.html">Credits</a></div></div><div class="row"><div>Archive</div><div><a href="audio-archive.html">Audio archive scope</a><a href="bands.html">Band plan</a><a href="glossary.html">Glossary</a></div></div><div class="row"><div>External</div><div><a class="ext" href="https://historicshortwave.org/" target="_blank" rel="noopener">historicshortwave.org</a><a class="ext" href="https://github.com/historicshortwave/historic-shortwave" target="_blank" rel="noopener">GitHub repository</a></div></div></nav><div class="catlinks">Categories: <span>Build system</span><span>Quality</span></div><div class="lastmod">Generated from the repository by tools/build-docs.py.</div></article>
+</main>
+</div>
+<footer class="site">
+  <p>Historic Shortwave documentation, generated from the <a class="ext" href="https://github.com/historicshortwave/historic-shortwave" target="_blank" rel="noopener">historicshortwave/historic-shortwave</a> repository. Code is MIT licensed; see <a class="ext" href="https://github.com/historicshortwave/historic-shortwave/blob/main/LICENSING.md" target="_blank" rel="noopener">LICENSING.md</a> for everything else.</p>
+  <p>Receiver face design by William J. Martin, from Historic Shortwave, licensed under <a class="ext" href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>. Recordings remain the property of their recordists and sources. Station names and trademarks belong to their owners.</p>
+  <ul><li><a href="../">Receiver</a></li><li><a class="ext" href="https://historicshortwave.org/" target="_blank" rel="noopener">historicshortwave.org</a></li><li><a class="ext" href="https://github.com/historicshortwave/historic-shortwave" target="_blank" rel="noopener">GitHub repository</a></li></ul>
+</footer>
+</body>
+</html>
