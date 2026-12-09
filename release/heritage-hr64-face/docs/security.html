@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Security and privacy — Historic Shortwave documentation</title>
+<meta name="description" content="Threat surface, response headers and vulnerability reporting.">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../vendor/fonts/fonts.css">
+<link rel="stylesheet" href="docs.css">
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+<header class="header">
+  <a class="brand" href="index.html"><img src="../favicon.svg" width="34" height="34" alt=""><span class="brand-text"><span class="brand-name">Historic Shortwave</span><span class="brand-tag">Project documentation</span></span></a>
+  <nav class="header-links" aria-label="Project links"><a class="back" href="../">Back to the receiver</a><a class="ext" href="https://historicshortwave.org/" target="_blank" rel="noopener">Official site</a><a class="ext" href="https://github.com/historicshortwave/historic-shortwave" target="_blank" rel="noopener">GitHub</a></nav>
+</header>
+<div class="shell">
+<nav class="sidebar" aria-label="Documentation">
+<h2>Navigation</h2><ul><li><a href="index.html">Main page</a></li><li><a href="overview.html">About the project</a></li><li><a href="components.html">System components</a></li><li><a href="glossary.html">Glossary</a></li></ul>
+<h2>Architecture</h2><ul><li><a href="architecture.html">Architecture</a></li><li><a href="build.html">Build and release</a></li><li><a href="testing.html">Testing and CI</a></li><li><a href="security.html" class="cur" aria-current="page">Security and privacy</a></li></ul>
+<h2>Components</h2><ul><li><a href="receiver-face.html">Receiver face</a></li><li><a href="tuning-engine.html">Tuning engine</a></li><li><a href="catalogs.html">Band catalogs</a></li><li><a href="reveal-map.html">Reveal map</a></li><li><a href="seasonal-noise.html">Seasonal noise</a></li><li><a href="credits.html">Recording credits</a></li></ul>
+<h2>Archive</h2><ul><li><a href="audio-archive.html">Audio archive scope</a></li><li><a href="bands.html">Band plan</a></li><li><a href="contributing.html">Contributing</a></li><li><a href="history.html">Project history</a></li><li><a href="licensing.html">Licensing</a></li></ul>
+<h2>Project links</h2><ul><li><a href="../">Back to the receiver</a></li><li><a class="ext" href="https://historicshortwave.org/" target="_blank" rel="noopener">Official web page</a></li><li><a class="ext" href="https://github.com/historicshortwave/historic-shortwave" target="_blank" rel="noopener">GitHub repository</a></li><li><a class="ext" href="https://github.com/historicshortwave/historic-shortwave/issues" target="_blank" rel="noopener">Issues</a></li><li><a class="ext" href="https://github.com/historicshortwave/historic-shortwave/pulls" target="_blank" rel="noopener">Pull requests</a></li><li><a class="ext" href="https://github.com/historicshortwave/historic-shortwave/actions" target="_blank" rel="noopener">Checks runs</a></li></ul>
+</nav>
+<main id="content">
+<nav class="tabs" aria-label="Page tabs"><div><span class="on">Article</span><a class="ext opt" href="https://github.com/historicshortwave/historic-shortwave/issues" target="_blank" rel="noopener">Discussion</a></div><div><span class="on">Read</span><a class="ext" href="https://github.com/historicshortwave/historic-shortwave/blob/main/SECURITY.md" target="_blank" rel="noopener">View source</a><a class="ext opt" href="https://github.com/historicshortwave/historic-shortwave/commits/main" target="_blank" rel="noopener">History</a></div></nav><h1 class="page-title">Security and privacy</h1><div class="from">From the Historic Shortwave documentation</div><article><p class="lead">Historic Shortwave is a static website with no accounts, no server code and no forms, and it collects no information from visitors. The page plays recordings only from archive.org, under a Content Security Policy that blocks other sources.<sup class="ref"><a href="#ref-1">[1]</a></sup></p>
+<details class="toc" open><summary>Contents</summary><ol><li><a href="#headers">Response headers</a></li><li><a href="#code">Code practices</a></li><li><a href="#reporting">Reporting a problem</a></li><li><a href="#references">References</a></li><li><a href="#external-links">External links</a></li></ol></details>
+<h2 id="headers">Response headers</h2>
+<div class="tablewrap"><table class="wikitable">
+  <tr><th>Header</th><th>Value (summary)</th></tr>
+  <tr><td>Content-Security-Policy</td><td><code>default-src 'none'</code>; scripts, styles, fonts, images and connections from <code>'self'</code> only; <code>media-src https://archive.org https://*.archive.org</code>; no base URI, forms, objects or framing.</td></tr>
+  <tr><td>Strict-Transport-Security</td><td><code>max-age=604800</code> (one week)</td></tr>
+  <tr><td>X-Frame-Options</td><td><code>DENY</code></td></tr>
+  <tr><td>X-Content-Type-Options</td><td><code>nosniff</code></td></tr>
+  <tr><td>Referrer-Policy</td><td><code>strict-origin-when-cross-origin</code></td></tr>
+  <tr><td>Permissions-Policy</td><td>Camera, microphone, geolocation, payment, USB, serial, Bluetooth, MIDI, motion sensors, display capture and topics disabled</td></tr>
+  <tr><td>Cross-Origin-Opener-Policy</td><td><code>same-origin</code></td></tr>
+  <tr><td>Cross-Origin-Resource-Policy</td><td><code>same-origin</code></td></tr>
+</table></div>
+<p><sup class="ref"><a href="#ref-3">[3]</a></sup> The header file is generated from <a class="ext" href="https://github.com/historicshortwave/historic-shortwave/blob/main/tools/release-overlay/_headers.template" target="_blank" rel="noopener">a template</a> and checked by <code>tools/test-security.py</code> and the pre-publish check.<sup class="ref"><a href="#ref-2">[2]</a></sup></p>
+<h2 id="code">Code practices</h2>
+<ul>
+  <li>No third-party scripts; d3 modules are vendored and fonts self-hosted.</li>
+  <li>First-party drawing scripts build SVG element by element instead of writing HTML from strings.</li>
+  <li>CI runs with read-only permissions and SHA-pinned actions.</li>
+</ul>
+<h2 id="reporting">Reporting a problem</h2>
+<p>Report security problems privately, not in a public issue: email the address in the repository’s <a class="ext" href="https://github.com/historicshortwave/historic-shortwave/blob/main/SECURITY.md" target="_blank" rel="noopener">SECURITY.md</a> with “Security” in the subject, or use <b>Report a vulnerability</b> on the repository’s <a class="ext" href="https://github.com/historicshortwave/historic-shortwave/security" target="_blank" rel="noopener">Security tab</a> if shown. In scope are the published site and the repository code; the recordings and their hosts are out of scope.<sup class="ref"><a href="#ref-1">[1]</a></sup></p>
+<h2 id="references">References</h2>
+<ol class="refs">
+  <li id="ref-1"><a class="ext" href="https://github.com/historicshortwave/historic-shortwave/blob/main/SECURITY.md" target="_blank" rel="noopener">SECURITY.md</a>. Security policy.</li>
+  <li id="ref-2"><a class="ext" href="https://github.com/historicshortwave/historic-shortwave/blob/main/tools/release-overlay/_headers.template" target="_blank" rel="noopener">_headers.template</a>. Header template.</li>
+  <li id="ref-3"><a class="ext" href="https://github.com/historicshortwave/historic-shortwave/blob/main/release/heritage-hr64-face/_headers" target="_blank" rel="noopener">release/heritage-hr64-face/_headers</a>. Published headers.</li>
+</ol>
+<h2 id="external-links">External links</h2><ul><li><a class="ext" href="https://historicshortwave.org/" target="_blank" rel="noopener">Historic Shortwave</a>, the official web page</li><li><a class="ext" href="https://github.com/historicshortwave/historic-shortwave" target="_blank" rel="noopener">historicshortwave/historic-shortwave</a> on GitHub</li></ul><nav class="navbox" aria-label="Historic Shortwave topics"><div class="nh">Historic Shortwave</div><div class="row"><div>Project</div><div><a href="overview.html">Overview</a><a href="history.html">History</a><a href="workflow.html">Workflow</a><a href="contributing.html">Contributing</a><a href="licensing.html">Licensing</a></div></div><div class="row"><div>Architecture</div><div><a href="architecture.html">Architecture</a><a href="components.html">Components</a><a href="build.html">Build and release</a><a href="testing.html">Testing and CI</a><a href="security.html">Security</a></div></div><div class="row"><div>Components</div><div><a href="receiver-face.html">Receiver face</a><a href="tuning-engine.html">Tuning engine</a><a href="catalogs.html">Band catalogs</a><a href="reveal-map.html">Reveal map</a><a href="seasonal-noise.html">Seasonal noise</a><a href="credits.html">Credits</a></div></div><div class="row"><div>Archive</div><div><a href="audio-archive.html">Audio archive scope</a><a href="bands.html">Band plan</a><a href="glossary.html">Glossary</a></div></div><div class="row"><div>External</div><div><a class="ext" href="https://historicshortwave.org/" target="_blank" rel="noopener">historicshortwave.org</a><a class="ext" href="https://github.com/historicshortwave/historic-shortwave" target="_blank" rel="noopener">GitHub repository</a></div></div></nav><div class="catlinks">Categories: <span>Operations</span><span>Security</span></div><div class="lastmod">Generated from the repository by tools/build-docs.py.</div></article>
+</main>
+</div>
+<footer class="site">
+  <p>Historic Shortwave documentation, generated from the <a class="ext" href="https://github.com/historicshortwave/historic-shortwave" target="_blank" rel="noopener">historicshortwave/historic-shortwave</a> repository. Code is MIT licensed; see <a class="ext" href="https://github.com/historicshortwave/historic-shortwave/blob/main/LICENSING.md" target="_blank" rel="noopener">LICENSING.md</a> for everything else.</p>
+  <p>Receiver face design by William J. Martin, from Historic Shortwave, licensed under <a class="ext" href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>. Recordings remain the property of their recordists and sources. Station names and trademarks belong to their owners.</p>
+  <ul><li><a href="../">Receiver</a></li><li><a class="ext" href="https://historicshortwave.org/" target="_blank" rel="noopener">historicshortwave.org</a></li><li><a class="ext" href="https://github.com/historicshortwave/historic-shortwave" target="_blank" rel="noopener">GitHub repository</a></li></ul>
+</footer>
+</body>
+</html>

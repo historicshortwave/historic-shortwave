@@ -292,4 +292,10 @@ rm = one(rm, "loadJson('./geo/period-borders-1960-1992.json')", "loadJson('./geo
 (OUT / "reveal-map.js").write_text(rm, encoding="utf-8")
 
 for name in ("style.css", "faceplate-grey.css"): assert name not in page
+# Project documentation (2026-12-08): plain static pages at docs/, linked from the About window. Built last because it
+# reads the finished catalogs and credits. Its own no-cache rule keeps edits visible after an upload.
+with open(OUT / "_headers", "a", encoding="utf-8") as h:
+    h.write("/docs/*\n  Cache-Control: no-cache\n")
+import subprocess, sys
+subprocess.run([sys.executable, str(ROOT / "tools" / "build-docs.py")], check=True)
 print(f"built {OUT.relative_to(ROOT)}")

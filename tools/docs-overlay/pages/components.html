@@ -1,0 +1,37 @@
+<!-- title: System components
+     summary: Index of the modules, data files and pages that make up the site.
+     categories: Architecture -->
+<p class="lead">This article lists the <b>system components</b> of the published release (<code>release/heritage-hr64-face/</code>). Each has its own article where noted.</p>
+{{TOC}}
+<h2 id="scripts">Scripts</h2>
+<div class="tablewrap"><table class="wikitable">
+  <tr><th>File</th><th>Role</th><th>Article</th></tr>
+  <tr><td><a class="ext" href="https://github.com/historicshortwave/historic-shortwave/blob/main/release/heritage-hr64-face/app.js" target="_blank" rel="noopener"><code>app.js</code></a></td><td>Receiver logic: bands, tuning state, catalog loading, archive playback, loop, seasonal static, status words, screen-reader values.</td><td><a href="tuning-engine.html">Tuning engine</a></td></tr>
+  <tr><td><a class="ext" href="https://github.com/historicshortwave/historic-shortwave/blob/main/release/heritage-hr64-face/catalog.js" target="_blank" rel="noopener"><code>catalog.js</code></a></td><td>Groups recordings by frequency and computes capture windows.</td><td><a href="catalogs.html">Band catalogs</a></td></tr>
+  <tr><td><a class="ext" href="https://github.com/historicshortwave/historic-shortwave/blob/main/release/heritage-hr64-face/face.js" target="_blank" rel="noopener"><code>face.js</code></a></td><td>Draws the 3D face, knobs and dial; MAIN TUNING pointer feel.</td><td><a href="receiver-face.html">Receiver face</a></td></tr>
+  <tr><td><a class="ext" href="https://github.com/historicshortwave/historic-shortwave/blob/main/release/heritage-hr64-face/toggle-drawing.js" target="_blank" rel="noopener"><code>toggle-drawing.js</code></a></td><td>Draws the bat-handle power toggle (Rev 3a).</td><td><a href="receiver-face.html">Receiver face</a></td></tr>
+  <tr><td><a class="ext" href="https://github.com/historicshortwave/historic-shortwave/blob/main/release/heritage-hr64-face/reveal-map.js" target="_blank" rel="noopener"><code>reveal-map.js</code></a></td><td>Draws the station locator map on reveal.</td><td><a href="reveal-map.html">Reveal map</a></td></tr>
+  <tr><td><a class="ext" href="https://github.com/historicshortwave/historic-shortwave/blob/main/release/heritage-hr64-face/seasonal-noise.js" target="_blank" rel="noopener"><code>seasonal-noise.js</code></a></td><td>Chooses static bed, level and crash rate by season; computes mix gain.</td><td><a href="seasonal-noise.html">Seasonal noise</a></td></tr>
+</table></div>
+<h2 id="data">Data files</h2>
+<div class="tablewrap"><table class="wikitable">
+  <tr><th>File</th><th>Contents</th><th>Article</th></tr>
+  <tr><td><code>band-90m.json</code>, <code>band-60m.json</code>, <code>band-49m.json</code></td><td>Band limits, counts and one record per recording.</td><td><a href="catalogs.html">Band catalogs</a></td></tr>
+  <tr><td><code>credits.json</code></td><td>{{TOTAL}} credit entries: credit line, source path and license.</td><td><a href="credits.html">Recording credits</a></td></tr>
+  <tr><td><code>geo/reveal-geography.json</code></td><td>{{TOTAL}} locator entries: country or region, date basis, confidence, highlight IDs.</td><td><a href="reveal-map.html">Reveal map</a></td></tr>
+  <tr><td><code>geo/period-borders-1969-1992.json</code></td><td>Period country borders derived from CShapes 2.0.</td><td><a href="reveal-map.html">Reveal map</a></td></tr>
+  <tr><td><code>geo/reveal-regions.json</code></td><td>Sub-national regions derived from Natural Earth 5.1.1.</td><td><a href="reveal-map.html">Reveal map</a></td></tr>
+  <tr><td><code>audio/seasonal/</code></td><td>Static beds and crash samples with <code>manifest.json</code>.</td><td><a href="seasonal-noise.html">Seasonal noise</a></td></tr>
+</table></div>
+<h2 id="pages">Pages and assets</h2>
+<div class="tablewrap"><table class="wikitable">
+  <tr><th>File</th><th>Role</th></tr>
+  <tr><td><code>index.html</code></td><td>The receiver page, built from <code>tools/face-overlay/index.template.html</code>.</td></tr>
+  <tr><td><code>about.html</code>, <code>field-notes.html</code> (overlay)</td><td>About dialog and Field Notes / How to Listen dialog, merged into the page at build time.</td></tr>
+  <tr><td><code>404.html</code>, <code>404.css</code></td><td>Not-found page so missing addresses return 404.</td></tr>
+  <tr><td><code>robots.txt</code>, <code>sitemap.xml</code></td><td>Search engine discovery.</td></tr>
+  <tr><td><code>face.css</code>, <code>face-release.css</code>, <code>site.css</code>, <code>textures/</code></td><td>Face styling and procedurally generated cabinet, panel and desk textures.</td></tr>
+  <tr><td><code>vendor/</code></td><td>d3-array, d3-geo and self-hosted fonts (Archivo, IBM Plex Mono, Barlow Semi Condensed).</td></tr>
+  <tr><td><code>_headers</code></td><td>Cloudflare security and cache headers. See <a href="security.html">Security and privacy</a>.</td></tr>
+  <tr><td><code>favicon.svg</code></td><td>Project icon (trademark; not covered by the code licenses).</td></tr>
+</table></div>
