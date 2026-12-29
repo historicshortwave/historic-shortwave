@@ -1,8 +1,8 @@
 {
   "schema_version": "1.1",
-  "generated_at_utc": "2026-11-28T01:10:18.042820+00:00",
+  "generated_at_utc": "2026-12-29T02:32:54.399126+00:00",
   "workbook_file": "60m_SWBC_recordings_1960-1989.xlsx",
-  "workbook_sha256": "c449a0c757614d629012c59d669bb59d96cf2ac02a8d5e299d0cacf966201880",
+  "workbook_sha256": "ec58488ed816c81be286e66913ea2cc6b9a9e71d9a986d62d062c415802e6563",
   "recording_year_scope": {
     "from": 1960,
     "to": 1992,
@@ -23,11 +23,11 @@
     "qualified_naswa_entities_including_exceptions": 80,
     "qualified_core_band_naswa_entities": 78,
     "nominal_naswa_entities": 84,
-    "qualified_inventory_records": 391,
+    "qualified_inventory_records": 393,
     "held_inventory_records": 19,
-    "total_inventory_records": 410
+    "total_inventory_records": 412
   },
-  "qualified_core_band_records": 378,
+  "qualified_core_band_records": 380,
   "qualified_exception_inventory_ids": [
     348,
     347,
@@ -3377,10 +3377,10 @@
         "recording_date_label": "1983-03-21",
         "time_label": "0424 UTC",
         "date_certainty": "Exact (recordist notes)",
-        "audio_url": "https://archive.org/download/radio-douala-4.795-mhz-21-march-1983-0424-utc/RadioDouala-4.795MHz-21March1983-0424UTC.mp3",
-        "archive_page": "https://archive.org/details/radio-douala-4.795-mhz-21-march-1983-0424-utc",
-        "collection": "Gert Irmler upload (Archive.org); also in Shortwave Radio Audio Archive",
-        "notes": "Recorded by Gert Irmler, Schwabisch Gmund, Germany, Grundig Satellit 2000. Same recording mirrored at https://archive.org/details/sraa-radio-douala-cameroon-march-21-1983 and https://shortwavearchive.com/archive/radio-douala-cameroon-march-21-1983 (one row only)."
+        "audio_url": "https://archive.org/download/sraa-radio-douala-cameroon-march-21-1983/sraa-radio-douala-cameroon-march-21-1983.mp3",
+        "archive_page": "https://archive.org/details/sraa-radio-douala-cameroon-march-21-1983",
+        "collection": "Shortwave Radio Audio Archive (Archive.org); also uploaded by Gert Irmler",
+        "notes": "Recorded by Gert Irmler, Schwabisch Gmund, Germany, Grundig Satellit 2000. Same recording mirrored in his own upload at https://archive.org/details/radio-douala-4.795-mhz-21-march-1983-0424-utc and at https://shortwavearchive.com/archive/radio-douala-cameroon-march-21-1983 (one row only)."
       },
       "classification": {
         "naswa_entity": "CAMEROON",
@@ -3391,7 +3391,7 @@
         "qualified_inventory": true,
         "mapping_notes": "Mapped from the existing recordist/archive station label to the NASWA entity. This is not a new human-listening verification.",
         "definition_url": "https://naswa.net/newsite/wp-content/uploads/resources/NASWA_Country_List_Booklet-2026.pdf",
-        "evidence_label": "https://archive.org/details/radio-douala-4.795-mhz-21-march-1983-0424-utc ; https://shortwavearchive.com/archive/radio-douala-cameroon-march-21-1983",
+        "evidence_label": "https://archive.org/details/sraa-radio-douala-cameroon-march-21-1983 ; https://shortwavearchive.com/archive/radio-douala-cameroon-march-21-1983",
         "frequency_scope_label": "Core 4750-5060 kHz",
         "qualified_core_band": true
       },
@@ -9413,12 +9413,77 @@
       }
     },
     {
+      "recording_id": "rec-000411",
+      "inventory_id": 411,
+      "source_workbook": {
+        "file": "60m_SWBC_recordings_1960-1989.xlsx",
+        "sheet": "60m SWBC recordings 1960-89",
+        "worksheet_row": 146
+      },
+      "source": {
+        "station_label": "SURINAM Radio Nederland, Surinam service",
+        "frequency_label": "4850",
+        "recording_date_label": "1980s (circa)",
+        "time_label": null,
+        "date_certainty": "Decade only",
+        "audio_url": "https://archive.org/download/sraa-radio-netherlands-service-to-surinam-circa-1980s/Surinam%20Nederland%204850%2080_s.mp3",
+        "archive_page": "https://archive.org/details/sraa-radio-netherlands-service-to-surinam-circa-1980s",
+        "collection": "Shortwave Radio Audio Archive (Archive.org)",
+        "notes": "SRAA item credited to contributor Tony King; the description gives Radio Nederland's Surinam service on 4850 kHz. The source does not name the transmitter. 4850 kHz was Radio SRS's frequency (rows 37, 38, 79, 153), so the owner maps it to SRS's transmitter at Paramaribo (inferred, December 2026)."
+      },
+      "classification": {
+        "naswa_entity": "SURINAM",
+        "continent": "SA",
+        "transmitter_locality": "Paramaribo",
+        "naswa_edition": "2026-01-24",
+        "status_label": "Mapped - owner decision (transmitter inferred)",
+        "qualified_inventory": true,
+        "mapping_notes": "The description gives Radio Nederland's Surinam service on 4850 kHz. The source does not name the transmitter. 4850 kHz was Radio SRS's frequency (rows 37, 38, 79, 153), so the owner maps it to SRS's transmitter at Paramaribo (inferred, December 2026).",
+        "definition_url": "https://naswa.net/newsite/wp-content/uploads/resources/NASWA_Country_List_Booklet-2026.pdf",
+        "evidence_label": "https://archive.org/details/sraa-radio-netherlands-service-to-surinam-circa-1980s",
+        "frequency_scope_label": "Core 4750-5060 kHz",
+        "qualified_core_band": true
+      },
+      "normalization": {
+        "numeric_frequency_mentions_hz": [
+          4850000
+        ],
+        "frequency_sort_key_hz": 4850000,
+        "frequency_review_required": true,
+        "multiple_numeric_frequency_mentions": false,
+        "frequency_mention_basis": "unreviewed_source_label",
+        "approved_carrier_hz": null,
+        "recording_date_normalization_status": "unreviewed",
+        "recording_time_meaning": "unreviewed",
+        "confirmed_recording_start_gmt": null,
+        "continuous_time_mapping_verified": false
+      },
+      "curation": {
+        "metadata_review": "pending",
+        "rights_access_review": "pending",
+        "media_review": "pending",
+        "segment_review": "pending",
+        "reviewer": null,
+        "reviewed_at": null
+      },
+      "publication": {
+        "standard_mode_inventory_candidate": true,
+        "publish_eligible": false,
+        "blockers": [
+          "metadata_publication_review_pending",
+          "rights_access_review_pending",
+          "media_playback_seek_review_pending",
+          "segment_applicability_review_pending"
+        ]
+      }
+    },
+    {
       "recording_id": "rec-000119",
       "inventory_id": 119,
       "source_workbook": {
         "file": "60m_SWBC_recordings_1960-1989.xlsx",
         "sheet": "60m SWBC recordings 1960-89",
-        "worksheet_row": 146
+        "worksheet_row": 147
       },
       "source": {
         "station_label": "ECUADOR R. Luz y Vida",
@@ -9483,7 +9548,7 @@
       "source_workbook": {
         "file": "60m_SWBC_recordings_1960-1989.xlsx",
         "sheet": "60m SWBC recordings 1960-89",
-        "worksheet_row": 147
+        "worksheet_row": 148
       },
       "source": {
         "station_label": "YEMEN (SOUTH) R. Sana'a",
@@ -9548,7 +9613,7 @@
       "source_workbook": {
         "file": "60m_SWBC_recordings_1960-1989.xlsx",
         "sheet": "60m SWBC recordings 1960-89",
-        "worksheet_row": 148
+        "worksheet_row": 149
       },
       "source": {
         "station_label": "PERU R. Pampas",
@@ -9613,7 +9678,7 @@
       "source_workbook": {
         "file": "60m_SWBC_recordings_1960-1989.xlsx",
         "sheet": "60m SWBC recordings 1960-89",
-        "worksheet_row": 149
+        "worksheet_row": 150
       },
       "source": {
         "station_label": "PERU R. Pampas",
@@ -9678,7 +9743,7 @@
       "source_workbook": {
         "file": "60m_SWBC_recordings_1960-1989.xlsx",
         "sheet": "60m SWBC recordings 1960-89",
-        "worksheet_row": 150
+        "worksheet_row": 151
       },
       "source": {
         "station_label": "MOZAMBIQUE Radio Clube de Mocambique",
@@ -9743,7 +9808,7 @@
       "source_workbook": {
         "file": "60m_SWBC_recordings_1960-1989.xlsx",
         "sheet": "60m SWBC recordings 1960-89",
-        "worksheet_row": 151
+        "worksheet_row": 152
       },
       "source": {
         "station_label": "BOLIVIA R. Centenario",
@@ -9808,7 +9873,7 @@
       "source_workbook": {
         "file": "60m_SWBC_recordings_1960-1989.xlsx",
         "sheet": "60m SWBC recordings 1960-89",
-        "worksheet_row": 152
+        "worksheet_row": 153
       },
       "source": {
         "station_label": "PERU R. La Hora",
@@ -9873,7 +9938,7 @@
       "source_workbook": {
         "file": "60m_SWBC_recordings_1960-1989.xlsx",
         "sheet": "60m SWBC recordings 1960-89",
-        "worksheet_row": 153
+        "worksheet_row": 154
       },
       "source": {
         "station_label": "INDONESIA RRI Palembang",
@@ -9938,7 +10003,7 @@
       "source_workbook": {
         "file": "60m_SWBC_recordings_1960-1989.xlsx",
         "sheet": "60m SWBC recordings 1960-89",
-        "worksheet_row": 154
+        "worksheet_row": 155
       },
       "source": {
         "station_label": "INDONESIA RRI Palembang",
@@ -10003,7 +10068,7 @@
       "source_workbook": {
         "file": "60m_SWBC_recordings_1960-1989.xlsx",
         "sheet": "60m SWBC recordings 1960-89",
-        "worksheet_row": 155
+        "worksheet_row": 156
       },
       "source": {
         "station_label": "INDONESIA RRI Palembang",
@@ -10068,7 +10133,7 @@
       "source_workbook": {
         "file": "60m_SWBC_recordings_1960-1989.xlsx",
         "sheet": "60m SWBC recordings 1960-89",
-        "worksheet_row": 156
+        "worksheet_row": 157
       },
       "source": {
         "station_label": "VENEZUELA R. Maracaibo",
@@ -10133,7 +10198,7 @@
       "source_workbook": {
         "file": "60m_SWBC_recordings_1960-1989.xlsx",
         "sheet": "60m SWBC recordings 1960-89",
-        "worksheet_row": 157
+        "worksheet_row": 158
       },
       "source": {
         "station_label": "PERU Radio Chinchaycocha, Junin",
@@ -10198,7 +10263,7 @@
       "source_workbook": {
         "file": "60m_SWBC_recordings_1960-1989.xlsx",
         "sheet": "60m SWBC recordings 1960-89",
-        "worksheet_row": 158
+        "worksheet_row": 159
       },
       "source": {
         "station_label": "UNID either AIR from India or R. Kashmir from Kashmir",
@@ -10264,7 +10329,7 @@
       "source_workbook": {
         "file": "60m_SWBC_recordings_1960-1989.xlsx",
         "sheet": "60m SWBC recordings 1960-89",
-        "worksheet_row": 159
+        "worksheet_row": 160
       },
       "source": {
         "station_label": "PERU R. La Hora",
@@ -10329,7 +10394,7 @@
       "source_workbook": {
         "file": "60m_SWBC_recordings_1960-1989.xlsx",
         "sheet": "60m SWBC recordings 1960-89",
-        "worksheet_row": 160
+        "worksheet_row": 161
       },
       "source": {
         "station_label": "PERU R. La Hora",
@@ -10394,7 +10459,7 @@
       "source_workbook": {
         "file": "60m_SWBC_recordings_1960-1989.xlsx",
         "sheet": "60m SWBC recordings 1960-89",
-        "worksheet_row": 161
+        "worksheet_row": 162
       },
       "source": {
         "station_label": "VENEZUELA R. Maracaibo",
@@ -10459,7 +10524,7 @@
       "source_workbook": {
         "file": "60m_SWBC_recordings_1960-1989.xlsx",
         "sheet": "60m SWBC recordings 1960-89",
-        "worksheet_row": 162
+        "worksheet_row": 163
       },
       "source": {
         "station_label": "MOZAMBIQUE R. Nacional, Maputo",
@@ -10524,7 +10589,7 @@
       "source_workbook": {
         "file": "60m_SWBC_recordings_1960-1989.xlsx",
         "sheet": "60m SWBC recordings 1960-89",
-        "worksheet_row": 163
+        "worksheet_row": 164
       },
       "source": {
         "station_label": "INDONESIA RRI Ambon",
@@ -10589,7 +10654,7 @@
       "source_workbook": {
         "file": "60m_SWBC_recordings_1960-1989.xlsx",
         "sheet": "60m SWBC recordings 1960-89",
-        "worksheet_row": 164
+        "worksheet_row": 165
       },
       "source": {
         "station_label": "BOLIVIA Radio 16 de Marzo",
@@ -10654,7 +10719,7 @@
       "source_workbook": {
         "file": "60m_SWBC_recordings_1960-1989.xlsx",
         "sheet": "60m SWBC recordings 1960-89",
-        "worksheet_row": 165
+        "worksheet_row": 166
       },
       "source": {
         "station_label": "PORTUGAL Emisora Regional dos Azores (actually Radiodifusao Portuguesa)",
@@ -10719,7 +10784,7 @@
       "source_workbook": {
         "file": "60m_SWBC_recordings_1960-1989.xlsx",
         "sheet": "60m SWBC recordings 1960-89",
-        "worksheet_row": 166
+        "worksheet_row": 167
       },
       "source": {
         "station_label": "COLOMBIA La Voz del Cinaruco",
@@ -10784,7 +10849,7 @@
       "source_workbook": {
         "file": "60m_SWBC_recordings_1960-1989.xlsx",
         "sheet": "60m SWBC recordings 1960-89",
-        "worksheet_row": 167
+        "worksheet_row": 168
       },
       "source": {
         "station_label": "DAHOMEY Radiodiffusion du Dahomey",
@@ -10849,7 +10914,7 @@
       "source_workbook": {
         "file": "60m_SWBC_recordings_1960-1989.xlsx",
         "sheet": "60m SWBC recordings 1960-89",
-        "worksheet_row": 168
+        "worksheet_row": 169
       },
       "source": {
         "station_label": "BENIN ORTB",
@@ -10914,7 +10979,7 @@
       "source_workbook": {
         "file": "60m_SWBC_recordings_1960-1989.xlsx",
         "sheet": "60m SWBC recordings 1960-89",
-        "worksheet_row": 169
+        "worksheet_row": 170
       },
       "source": {
         "station_label": "BENIN ORTB",
@@ -10979,7 +11044,7 @@
       "source_workbook": {
         "file": "60m_SWBC_recordings_1960-1989.xlsx",
         "sheet": "60m SWBC recordings 1960-89",
-        "worksheet_row": 170
+        "worksheet_row": 171
       },
       "source": {
         "station_label": "BENIN ORTB, Contonou",
@@ -11044,7 +11109,7 @@
       "source_workbook": {
         "file": "60m_SWBC_recordings_1960-1989.xlsx",
         "sheet": "60m SWBC recordings 1960-89",
-        "worksheet_row": 171
+        "worksheet_row": 172
       },
       "source": {
         "station_label": "ECUADOR R. Rio Amazonas",
@@ -11109,7 +11174,7 @@
       "source_workbook": {
         "file": "60m_SWBC_recordings_1960-1989.xlsx",
         "sheet": "60m SWBC recordings 1960-89",
-        "worksheet_row": 172
+        "worksheet_row": 173
       },
       "source": {
         "station_label": "INDONESIA RRI Wamena",
@@ -11174,7 +11239,7 @@
       "source_workbook": {
         "file": "60m_SWBC_recordings_1960-1989.xlsx",
         "sheet": "60m SWBC recordings 1960-89",
-        "worksheet_row": 173
+        "worksheet_row": 174
       },
       "source": {
         "station_label": "INDONESIA RRI Sorong",
@@ -11239,7 +11304,7 @@
       "source_workbook": {
         "file": "60m_SWBC_recordings_1960-1989.xlsx",
         "sheet": "60m SWBC recordings 1960-89",
-        "worksheet_row": 174
+        "worksheet_row": 175
       },
       "source": {
         "station_label": "COLOMBIA R. Super",
@@ -11304,7 +11369,7 @@
       "source_workbook": {
         "file": "60m_SWBC_recordings_1960-1989.xlsx",
         "sheet": "60m SWBC recordings 1960-89",
-        "worksheet_row": 175
+        "worksheet_row": 176
       },
       "source": {
         "station_label": "INDONESIA (IRIAN JAYA) RRI Sorong",
@@ -11369,7 +11434,7 @@
       "source_workbook": {
         "file": "60m_SWBC_recordings_1960-1989.xlsx",
         "sheet": "60m SWBC recordings 1960-89",
-        "worksheet_row": 176
+        "worksheet_row": 177
       },
       "source": {
         "station_label": "CHINA Voice of Jinling",
@@ -11434,7 +11499,7 @@
       "source_workbook": {
         "file": "60m_SWBC_recordings_1960-1989.xlsx",
         "sheet": "60m SWBC recordings 1960-89",
-        "worksheet_row": 177
+        "worksheet_row": 178
       },
       "source": {
         "station_label": "CHINA Voice of Jinling",
@@ -11499,7 +11564,7 @@
       "source_workbook": {
         "file": "60m_SWBC_recordings_1960-1989.xlsx",
         "sheet": "60m SWBC recordings 1960-89",
-        "worksheet_row": 178
+        "worksheet_row": 179
       },
       "source": {
         "station_label": "CHINA Voice of Jinling",
@@ -11564,7 +11629,7 @@
       "source_workbook": {
         "file": "60m_SWBC_recordings_1960-1989.xlsx",
         "sheet": "60m SWBC recordings 1960-89",
-        "worksheet_row": 179
+        "worksheet_row": 180
       },
       "source": {
         "station_label": "BOLIVIA R. La Cruz del Sur",
@@ -11629,7 +11694,7 @@
       "source_workbook": {
         "file": "60m_SWBC_recordings_1960-1989.xlsx",
         "sheet": "60m SWBC recordings 1960-89",
-        "worksheet_row": 180
+        "worksheet_row": 181
       },
       "source": {
         "station_label": "VENEZUELA R. Universo",
@@ -11694,7 +11759,7 @@
       "source_workbook": {
         "file": "60m_SWBC_recordings_1960-1989.xlsx",
         "sheet": "60m SWBC recordings 1960-89",
-        "worksheet_row": 181
+        "worksheet_row": 182
       },
       "source": {
         "station_label": "PERU R. Nuevo Mundo",
@@ -11759,7 +11824,7 @@
       "source_workbook": {
         "file": "60m_SWBC_recordings_1960-1989.xlsx",
         "sheet": "60m SWBC recordings 1960-89",
-        "worksheet_row": 182
+        "worksheet_row": 183
       },
       "source": {
         "station_label": "COLOMBIA La Voz del Llano",
@@ -11824,7 +11889,7 @@
       "source_workbook": {
         "file": "60m_SWBC_recordings_1960-1989.xlsx",
         "sheet": "60m SWBC recordings 1960-89",
-        "worksheet_row": 183
+        "worksheet_row": 184
       },
       "source": {
         "station_label": "COLOMBIA Ondas del Meta",
@@ -11889,7 +11954,7 @@
       "source_workbook": {
         "file": "60m_SWBC_recordings_1960-1989.xlsx",
         "sheet": "60m SWBC recordings 1960-89",
-        "worksheet_row": 184
+        "worksheet_row": 185
       },
       "source": {
         "station_label": "COLOMBIA Ondas del Meta",
@@ -11954,7 +12019,7 @@
       "source_workbook": {
         "file": "60m_SWBC_recordings_1960-1989.xlsx",
         "sheet": "60m SWBC recordings 1960-89",
-        "worksheet_row": 185
+        "worksheet_row": 186
       },
       "source": {
         "station_label": "ANGOLA Emissore Provincial do Zaire, Bassacongo",
@@ -12019,7 +12084,7 @@
       "source_workbook": {
         "file": "60m_SWBC_recordings_1960-1989.xlsx",
         "sheet": "60m SWBC recordings 1960-89",
-        "worksheet_row": 186
+        "worksheet_row": 187
       },
       "source": {
         "station_label": "PERU R. Huancavelica",
@@ -12084,7 +12149,7 @@
       "source_workbook": {
         "file": "60m_SWBC_recordings_1960-1989.xlsx",
         "sheet": "60m SWBC recordings 1960-89",
-        "worksheet_row": 187
+        "worksheet_row": 188
       },
       "source": {
         "station_label": "PERU R. Huancavelica",
@@ -12149,7 +12214,7 @@
       "source_workbook": {
         "file": "60m_SWBC_recordings_1960-1989.xlsx",
         "sheet": "60m SWBC recordings 1960-89",
-        "worksheet_row": 188
+        "worksheet_row": 189
       },
       "source": {
         "station_label": "COLOMBIA Ondas del Meta",
@@ -12214,7 +12279,7 @@
       "source_workbook": {
         "file": "60m_SWBC_recordings_1960-1989.xlsx",
         "sheet": "60m SWBC recordings 1960-89",
-        "worksheet_row": 189
+        "worksheet_row": 190
       },
       "source": {
         "station_label": "ANGOLA R. Nacional Angola, Bassacongo",
@@ -12279,7 +12344,7 @@
       "source_workbook": {
         "file": "60m_SWBC_recordings_1960-1989.xlsx",
         "sheet": "60m SWBC recordings 1960-89",
-        "worksheet_row": 190
+        "worksheet_row": 191
       },
       "source": {
         "station_label": "KENYA Voice of Kenya",
@@ -12344,7 +12409,7 @@
       "source_workbook": {
         "file": "60m_SWBC_recordings_1960-1989.xlsx",
         "sheet": "60m SWBC recordings 1960-89",
-        "worksheet_row": 191
+        "worksheet_row": 192
       },
       "source": {
         "station_label": "PAPUA NEW GUINEA VLT4 ABC Radio, Port Moresby",
@@ -12409,7 +12474,7 @@
       "source_workbook": {
         "file": "60m_SWBC_recordings_1960-1989.xlsx",
         "sheet": "60m SWBC recordings 1960-89",
-        "worksheet_row": 192
+        "worksheet_row": 193
       },
       "source": {
         "station_label": "PAPUA NEW GUINEA NBC of PNG",
@@ -12474,7 +12539,7 @@
       "source_workbook": {
         "file": "60m_SWBC_recordings_1960-1989.xlsx",
         "sheet": "60m SWBC recordings 1960-89",
-        "worksheet_row": 193
+        "worksheet_row": 194
       },
       "source": {
         "station_label": "SENEGAL R. Senegal",
@@ -12539,7 +12604,7 @@
       "source_workbook": {
         "file": "60m_SWBC_recordings_1960-1989.xlsx",
         "sheet": "60m SWBC recordings 1960-89",
-        "worksheet_row": 194
+        "worksheet_row": 195
       },
       "source": {
         "station_label": "HONDURAS R. Lux",
@@ -12604,7 +12669,7 @@
       "source_workbook": {
         "file": "60m_SWBC_recordings_1960-1989.xlsx",
         "sheet": "60m SWBC recordings 1960-89",
-        "worksheet_row": 195
+        "worksheet_row": 196
       },
       "source": {
         "station_label": "ECUADOR R. Centinella del Sur",
@@ -12669,7 +12734,7 @@
       "source_workbook": {
         "file": "60m_SWBC_recordings_1960-1989.xlsx",
         "sheet": "60m SWBC recordings 1960-89",
-        "worksheet_row": 196
+        "worksheet_row": 197
       },
       "source": {
         "station_label": "ECUADOR R. Centinela del Sur",
@@ -12734,7 +12799,7 @@
       "source_workbook": {
         "file": "60m_SWBC_recordings_1960-1989.xlsx",
         "sheet": "60m SWBC recordings 1960-89",
-        "worksheet_row": 197
+        "worksheet_row": 198
       },
       "source": {
         "station_label": "SENEGAL R. Senegal",
@@ -12799,7 +12864,7 @@
       "source_workbook": {
         "file": "60m_SWBC_recordings_1960-1989.xlsx",
         "sheet": "60m SWBC recordings 1960-89",
-        "worksheet_row": 198
+        "worksheet_row": 199
       },
       "source": {
         "station_label": "PAPUA NEW GUINEA NBC",
@@ -12864,7 +12929,7 @@
       "source_workbook": {
         "file": "60m_SWBC_recordings_1960-1989.xlsx",
         "sheet": "60m SWBC recordings 1960-89",
-        "worksheet_row": 199
+        "worksheet_row": 200
       },
       "source": {
         "station_label": "PAPUA NEW GUINEA NBC",
@@ -12929,7 +12994,7 @@
       "source_workbook": {
         "file": "60m_SWBC_recordings_1960-1989.xlsx",
         "sheet": "60m SWBC recordings 1960-89",
-        "worksheet_row": 200
+        "worksheet_row": 201
       },
       "source": {
         "station_label": "PERU R. Chota",
@@ -12994,7 +13059,7 @@
       "source_workbook": {
         "file": "60m_SWBC_recordings_1960-1989.xlsx",
         "sheet": "60m SWBC recordings 1960-89",
-        "worksheet_row": 201
+        "worksheet_row": 202
       },
       "source": {
         "station_label": "BRAZIL Radio IPB",
@@ -13059,7 +13124,7 @@
       "source_workbook": {
         "file": "60m_SWBC_recordings_1960-1989.xlsx",
         "sheet": "60m SWBC recordings 1960-89",
-        "worksheet_row": 202
+        "worksheet_row": 203
       },
       "source": {
         "station_label": "BRAZIL R. Bare",
@@ -13124,7 +13189,7 @@
       "source_workbook": {
         "file": "60m_SWBC_recordings_1960-1989.xlsx",
         "sheet": "60m SWBC recordings 1960-89",
-        "worksheet_row": 203
+        "worksheet_row": 204
       },
       "source": {
         "station_label": "COLOMBIA La Voz del Rio Arauca",
@@ -13189,7 +13254,7 @@
       "source_workbook": {
         "file": "60m_SWBC_recordings_1960-1989.xlsx",
         "sheet": "60m SWBC recordings 1960-89",
-        "worksheet_row": 204
+        "worksheet_row": 205
       },
       "source": {
         "station_label": "PERU R. Chanchamayo",
@@ -13254,7 +13319,7 @@
       "source_workbook": {
         "file": "60m_SWBC_recordings_1960-1989.xlsx",
         "sheet": "60m SWBC recordings 1960-89",
-        "worksheet_row": 205
+        "worksheet_row": 206
       },
       "source": {
         "station_label": "JAVA (INDONESIA) RRI Surakarta",
@@ -13319,7 +13384,7 @@
       "source_workbook": {
         "file": "60m_SWBC_recordings_1960-1989.xlsx",
         "sheet": "60m SWBC recordings 1960-89",
-        "worksheet_row": 206
+        "worksheet_row": 207
       },
       "source": {
         "station_label": "ECUADOR La Voz de Saquisili",
@@ -13384,7 +13449,7 @@
       "source_workbook": {
         "file": "60m_SWBC_recordings_1960-1989.xlsx",
         "sheet": "60m SWBC recordings 1960-89",
-        "worksheet_row": 207
+        "worksheet_row": 208
       },
       "source": {
         "station_label": "VENEZUELA Radio Juventud, Barquisimeto",
@@ -13449,7 +13514,7 @@
       "source_workbook": {
         "file": "60m_SWBC_recordings_1960-1989.xlsx",
         "sheet": "60m SWBC recordings 1960-89",
-        "worksheet_row": 208
+        "worksheet_row": 209
       },
       "source": {
         "station_label": "VENEZUELA R. Juventud",
@@ -13514,7 +13579,7 @@
       "source_workbook": {
         "file": "60m_SWBC_recordings_1960-1989.xlsx",
         "sheet": "60m SWBC recordings 1960-89",
-        "worksheet_row": 209
+        "worksheet_row": 210
       },
       "source": {
         "station_label": "IRAN Radio Tehran (music)",
@@ -13580,7 +13645,7 @@
       "source_workbook": {
         "file": "60m_SWBC_recordings_1960-1989.xlsx",
         "sheet": "60m SWBC recordings 1960-89",
-        "worksheet_row": 210
+        "worksheet_row": 211
       },
       "source": {
         "station_label": "VENEZUELA R. Juventud",
@@ -13645,7 +13710,7 @@
       "source_workbook": {
         "file": "60m_SWBC_recordings_1960-1989.xlsx",
         "sheet": "60m SWBC recordings 1960-89",
-        "worksheet_row": 211
+        "worksheet_row": 212
       },
       "source": {
         "station_label": "VENEZUELA R. Juventud",
@@ -13710,7 +13775,7 @@
       "source_workbook": {
         "file": "60m_SWBC_recordings_1960-1989.xlsx",
         "sheet": "60m SWBC recordings 1960-89",
-        "worksheet_row": 212
+        "worksheet_row": 213
       },
       "source": {
         "station_label": "ECUADOR La Voz de Saquisili",
@@ -13775,7 +13840,7 @@
       "source_workbook": {
         "file": "60m_SWBC_recordings_1960-1989.xlsx",
         "sheet": "60m SWBC recordings 1960-89",
-        "worksheet_row": 213
+        "worksheet_row": 214
       },
       "source": {
         "station_label": "ECUADOR La Voz de Saquisili",
@@ -13840,7 +13905,7 @@
       "source_workbook": {
         "file": "60m_SWBC_recordings_1960-1989.xlsx",
         "sheet": "60m SWBC recordings 1960-89",
-        "worksheet_row": 214
+        "worksheet_row": 215
       },
       "source": {
         "station_label": "SRI LANKA SLBC",
@@ -13905,7 +13970,7 @@
       "source_workbook": {
         "file": "60m_SWBC_recordings_1960-1989.xlsx",
         "sheet": "60m SWBC recordings 1960-89",
-        "worksheet_row": 215
+        "worksheet_row": 216
       },
       "source": {
         "station_label": "CHAD Radio Diffusion Nationale Tchad",
@@ -13970,7 +14035,7 @@
       "source_workbook": {
         "file": "60m_SWBC_recordings_1960-1989.xlsx",
         "sheet": "60m SWBC recordings 1960-89",
-        "worksheet_row": 216
+        "worksheet_row": 217
       },
       "source": {
         "station_label": "CHAD R. Diffusion Chadienne",
@@ -14035,7 +14100,7 @@
       "source_workbook": {
         "file": "60m_SWBC_recordings_1960-1989.xlsx",
         "sheet": "60m SWBC recordings 1960-89",
-        "worksheet_row": 217
+        "worksheet_row": 218
       },
       "source": {
         "station_label": "CHAD R. Difusion Nationale Chad",
@@ -14100,7 +14165,7 @@
       "source_workbook": {
         "file": "60m_SWBC_recordings_1960-1989.xlsx",
         "sheet": "60m SWBC recordings 1960-89",
-        "worksheet_row": 218
+        "worksheet_row": 219
       },
       "source": {
         "station_label": "BRAZIL R. Regoli",
@@ -14165,7 +14230,7 @@
       "source_workbook": {
         "file": "60m_SWBC_recordings_1960-1989.xlsx",
         "sheet": "60m SWBC recordings 1960-89",
-        "worksheet_row": 219
+        "worksheet_row": 220
       },
       "source": {
         "station_label": "BRAZIL R. Araguaia",
@@ -14230,7 +14295,7 @@
       "source_workbook": {
         "file": "60m_SWBC_recordings_1960-1989.xlsx",
         "sheet": "60m SWBC recordings 1960-89",
-        "worksheet_row": 220
+        "worksheet_row": 221
       },
       "source": {
         "station_label": "BRAZIL R. Araguaia",
@@ -14295,7 +14360,7 @@
       "source_workbook": {
         "file": "60m_SWBC_recordings_1960-1989.xlsx",
         "sheet": "60m SWBC recordings 1960-89",
-        "worksheet_row": 221
+        "worksheet_row": 222
       },
       "source": {
         "station_label": "CHINA CPBS-1",
@@ -14360,7 +14425,7 @@
       "source_workbook": {
         "file": "60m_SWBC_recordings_1960-1989.xlsx",
         "sheet": "60m SWBC recordings 1960-89",
-        "worksheet_row": 222
+        "worksheet_row": 223
       },
       "source": {
         "station_label": "VENEZUELA R. Carora",
@@ -14425,7 +14490,7 @@
       "source_workbook": {
         "file": "60m_SWBC_recordings_1960-1989.xlsx",
         "sheet": "60m SWBC recordings 1960-89",
-        "worksheet_row": 223
+        "worksheet_row": 224
       },
       "source": {
         "station_label": "GUINEA R. Nationale",
@@ -14490,7 +14555,7 @@
       "source_workbook": {
         "file": "60m_SWBC_recordings_1960-1989.xlsx",
         "sheet": "60m SWBC recordings 1960-89",
-        "worksheet_row": 224
+        "worksheet_row": 225
       },
       "source": {
         "station_label": "HONDURAS La Voz de Mosquitia (HRXK), Puerto Lempira",
@@ -14555,7 +14620,7 @@
       "source_workbook": {
         "file": "60m_SWBC_recordings_1960-1989.xlsx",
         "sheet": "60m SWBC recordings 1960-89",
-        "worksheet_row": 225
+        "worksheet_row": 226
       },
       "source": {
         "station_label": "ZAMBIA R. Zambia",
@@ -14620,7 +14685,7 @@
       "source_workbook": {
         "file": "60m_SWBC_recordings_1960-1989.xlsx",
         "sheet": "60m SWBC recordings 1960-89",
-        "worksheet_row": 226
+        "worksheet_row": 227
       },
       "source": {
         "station_label": "ZAMBIA R. Zambia (home service)",
@@ -14685,7 +14750,7 @@
       "source_workbook": {
         "file": "60m_SWBC_recordings_1960-1989.xlsx",
         "sheet": "60m SWBC recordings 1960-89",
-        "worksheet_row": 227
+        "worksheet_row": 228
       },
       "source": {
         "station_label": "HONDURAS La Voz de la Mosquitia",
@@ -14750,7 +14815,7 @@
       "source_workbook": {
         "file": "60m_SWBC_recordings_1960-1989.xlsx",
         "sheet": "60m SWBC recordings 1960-89",
-        "worksheet_row": 228
+        "worksheet_row": 229
       },
       "source": {
         "station_label": "INDONESIA RRI Bukittinggi",
@@ -14815,7 +14880,7 @@
       "source_workbook": {
         "file": "60m_SWBC_recordings_1960-1989.xlsx",
         "sheet": "60m SWBC recordings 1960-89",
-        "worksheet_row": 229
+        "worksheet_row": 230
       },
       "source": {
         "station_label": "INDONESIA RRI Bukittinggi",
@@ -14880,7 +14945,7 @@
       "source_workbook": {
         "file": "60m_SWBC_recordings_1960-1989.xlsx",
         "sheet": "60m SWBC recordings 1960-89",
-        "worksheet_row": 230
+        "worksheet_row": 231
       },
       "source": {
         "station_label": "PERU R. Tawantinsuyo",
@@ -14945,7 +15010,7 @@
       "source_workbook": {
         "file": "60m_SWBC_recordings_1960-1989.xlsx",
         "sheet": "60m SWBC recordings 1960-89",
-        "worksheet_row": 231
+        "worksheet_row": 232
       },
       "source": {
         "station_label": "ZAMBIA Zambian Broadcasting Corp. (one of three sign-ons on item)",
@@ -15010,7 +15075,7 @@
       "source_workbook": {
         "file": "60m_SWBC_recordings_1960-1989.xlsx",
         "sheet": "60m SWBC recordings 1960-89",
-        "worksheet_row": 232
+        "worksheet_row": 233
       },
       "source": {
         "station_label": "ZAMBIA R. Zambia",
@@ -15075,7 +15140,7 @@
       "source_workbook": {
         "file": "60m_SWBC_recordings_1960-1989.xlsx",
         "sheet": "60m SWBC recordings 1960-89",
-        "worksheet_row": 233
+        "worksheet_row": 234
       },
       "source": {
         "station_label": "PERU R. Libertad de Trujillo",
@@ -15140,7 +15205,7 @@
       "source_workbook": {
         "file": "60m_SWBC_recordings_1960-1989.xlsx",
         "sheet": "60m SWBC recordings 1960-89",
-        "worksheet_row": 234
+        "worksheet_row": 235
       },
       "source": {
         "station_label": "PERU R. Libertad de Trujillo",
@@ -15205,7 +15270,7 @@
       "source_workbook": {
         "file": "60m_SWBC_recordings_1960-1989.xlsx",
         "sheet": "60m SWBC recordings 1960-89",
-        "worksheet_row": 235
+        "worksheet_row": 236
       },
       "source": {
         "station_label": "PERU R. Cora",
@@ -15270,7 +15335,7 @@
       "source_workbook": {
         "file": "60m_SWBC_recordings_1960-1989.xlsx",
         "sheet": "60m SWBC recordings 1960-89",
-        "worksheet_row": 236
+        "worksheet_row": 237
       },
       "source": {
         "station_label": "PERU R. Cora",
@@ -15335,7 +15400,7 @@
       "source_workbook": {
         "file": "60m_SWBC_recordings_1960-1989.xlsx",
         "sheet": "60m SWBC recordings 1960-89",
-        "worksheet_row": 237
+        "worksheet_row": 238
       },
       "source": {
         "station_label": "KENYA Voice of Kenya (National Service, Swahili)",
@@ -15400,7 +15465,7 @@
       "source_workbook": {
         "file": "60m_SWBC_recordings_1960-1989.xlsx",
         "sheet": "60m SWBC recordings 1960-89",
-        "worksheet_row": 238
+        "worksheet_row": 239
       },
       "source": {
         "station_label": "GHANA GBC",
@@ -15465,7 +15530,7 @@
       "source_workbook": {
         "file": "60m_SWBC_recordings_1960-1989.xlsx",
         "sheet": "60m SWBC recordings 1960-89",
-        "worksheet_row": 239
+        "worksheet_row": 240
       },
       "source": {
         "station_label": "KENYA Voice of Kenya",
@@ -15530,7 +15595,7 @@
       "source_workbook": {
         "file": "60m_SWBC_recordings_1960-1989.xlsx",
         "sheet": "60m SWBC recordings 1960-89",
-        "worksheet_row": 240
+        "worksheet_row": 241
       },
       "source": {
         "station_label": "BRAZIL R. Anhanguera",
@@ -15595,7 +15660,7 @@
       "source_workbook": {
         "file": "60m_SWBC_recordings_1960-1989.xlsx",
         "sheet": "60m SWBC recordings 1960-89",
-        "worksheet_row": 241
+        "worksheet_row": 242
       },
       "source": {
         "station_label": "COLOMBIA La Voz de Caqueta",
@@ -15660,7 +15725,7 @@
       "source_workbook": {
         "file": "60m_SWBC_recordings_1960-1989.xlsx",
         "sheet": "60m SWBC recordings 1960-89",
-        "worksheet_row": 242
+        "worksheet_row": 243
       },
       "source": {
         "station_label": "COLOMBIA Armonias de Caqueta",
@@ -15725,7 +15790,7 @@
       "source_workbook": {
         "file": "60m_SWBC_recordings_1960-1989.xlsx",
         "sheet": "60m SWBC recordings 1960-89",
-        "worksheet_row": 243
+        "worksheet_row": 244
       },
       "source": {
         "station_label": "KENYA Voice of Kenya",
@@ -15790,7 +15855,7 @@
       "source_workbook": {
         "file": "60m_SWBC_recordings_1960-1989.xlsx",
         "sheet": "60m SWBC recordings 1960-89",
-        "worksheet_row": 244
+        "worksheet_row": 245
       },
       "source": {
         "station_label": "COLOMBIA Armonias de Caqueta",
@@ -15855,7 +15920,7 @@
       "source_workbook": {
         "file": "60m_SWBC_recordings_1960-1989.xlsx",
         "sheet": "60m SWBC recordings 1960-89",
-        "worksheet_row": 245
+        "worksheet_row": 246
       },
       "source": {
         "station_label": "GHANA GBC - Radio One",
@@ -15920,7 +15985,7 @@
       "source_workbook": {
         "file": "60m_SWBC_recordings_1960-1989.xlsx",
         "sheet": "60m SWBC recordings 1960-89",
-        "worksheet_row": 246
+        "worksheet_row": 247
       },
       "source": {
         "station_label": "BRAZIL R. Nacional Macapa",
@@ -15985,7 +16050,7 @@
       "source_workbook": {
         "file": "60m_SWBC_recordings_1960-1989.xlsx",
         "sheet": "60m SWBC recordings 1960-89",
-        "worksheet_row": 247
+        "worksheet_row": 248
       },
       "source": {
         "station_label": "PERU R. Central",
@@ -16050,7 +16115,7 @@
       "source_workbook": {
         "file": "60m_SWBC_recordings_1960-1989.xlsx",
         "sheet": "60m SWBC recordings 1960-89",
-        "worksheet_row": 248
+        "worksheet_row": 249
       },
       "source": {
         "station_label": "NICARAGUA R. Informaciones Centro America",
@@ -16115,7 +16180,7 @@
       "source_workbook": {
         "file": "60m_SWBC_recordings_1960-1989.xlsx",
         "sheet": "60m SWBC recordings 1960-89",
-        "worksheet_row": 249
+        "worksheet_row": 250
       },
       "source": {
         "station_label": "ECUADOR Radio Quito",
@@ -16180,7 +16245,7 @@
       "source_workbook": {
         "file": "60m_SWBC_recordings_1960-1989.xlsx",
         "sheet": "60m SWBC recordings 1960-89",
-        "worksheet_row": 250
+        "worksheet_row": 251
       },
       "source": {
         "station_label": "PERU Ondas del Titicaca",
@@ -16245,7 +16310,7 @@
       "source_workbook": {
         "file": "60m_SWBC_recordings_1960-1989.xlsx",
         "sheet": "60m SWBC recordings 1960-89",
-        "worksheet_row": 251
+        "worksheet_row": 252
       },
       "source": {
         "station_label": "PERU Ondas del Titicaca",
@@ -16310,7 +16375,7 @@
       "source_workbook": {
         "file": "60m_SWBC_recordings_1960-1989.xlsx",
         "sheet": "60m SWBC recordings 1960-89",
-        "worksheet_row": 252
+        "worksheet_row": 253
       },
       "source": {
         "station_label": "PERU R. Ondas del Titicaca",
@@ -16375,7 +16440,7 @@
       "source_workbook": {
         "file": "60m_SWBC_recordings_1960-1989.xlsx",
         "sheet": "60m SWBC recordings 1960-89",
-        "worksheet_row": 253
+        "worksheet_row": 254
       },
       "source": {
         "station_label": "BOLIVIA R. San Miguel",
@@ -16440,7 +16505,7 @@
       "source_workbook": {
         "file": "60m_SWBC_recordings_1960-1989.xlsx",
         "sheet": "60m SWBC recordings 1960-89",
-        "worksheet_row": 254
+        "worksheet_row": 255
       },
       "source": {
         "station_label": "COLOMBIA Emisora Meridiano 70",
@@ -16505,7 +16570,7 @@
       "source_workbook": {
         "file": "60m_SWBC_recordings_1960-1989.xlsx",
         "sheet": "60m SWBC recordings 1960-89",
-        "worksheet_row": 255
+        "worksheet_row": 256
       },
       "source": {
         "station_label": "EQUATORIAL GUINEA R. Ecuatorial - La Voz del Rio Muni",
@@ -16570,7 +16635,7 @@
       "source_workbook": {
         "file": "60m_SWBC_recordings_1960-1989.xlsx",
         "sheet": "60m SWBC recordings 1960-89",
-        "worksheet_row": 256
+        "worksheet_row": 257
       },
       "source": {
         "station_label": "EQUATORIAL GUINEA La Voz del Rio Muni",
@@ -16635,7 +16700,7 @@
       "source_workbook": {
         "file": "60m_SWBC_recordings_1960-1989.xlsx",
         "sheet": "60m SWBC recordings 1960-89",
-        "worksheet_row": 257
+        "worksheet_row": 258
       },
       "source": {
         "station_label": "DOMINICAN REPUBLIC R. Mil",
@@ -16700,7 +16765,7 @@
       "source_workbook": {
         "file": "60m_SWBC_recordings_1960-1989.xlsx",
         "sheet": "60m SWBC recordings 1960-89",
-        "worksheet_row": 258
+        "worksheet_row": 259
       },
       "source": {
         "station_label": "HAITI 4VEH",
@@ -16765,7 +16830,7 @@
       "source_workbook": {
         "file": "60m_SWBC_recordings_1960-1989.xlsx",
         "sheet": "60m SWBC recordings 1960-89",
-        "worksheet_row": 259
+        "worksheet_row": 260
       },
       "source": {
         "station_label": "DOMINICAN REPUBLIC R. Barahona",
@@ -16830,7 +16895,7 @@
       "source_workbook": {
         "file": "60m_SWBC_recordings_1960-1989.xlsx",
         "sheet": "60m SWBC recordings 1960-89",
-        "worksheet_row": 260
+        "worksheet_row": 261
       },
       "source": {
         "station_label": "INDONESIA RRI Surakarta",
@@ -16895,7 +16960,7 @@
       "source_workbook": {
         "file": "60m_SWBC_recordings_1960-1989.xlsx",
         "sheet": "60m SWBC recordings 1960-89",
-        "worksheet_row": 261
+        "worksheet_row": 262
       },
       "source": {
         "station_label": "KENYA Voice of Kenya",
@@ -16960,7 +17025,7 @@
       "source_workbook": {
         "file": "60m_SWBC_recordings_1960-1989.xlsx",
         "sheet": "60m SWBC recordings 1960-89",
-        "worksheet_row": 262
+        "worksheet_row": 263
       },
       "source": {
         "station_label": "PERU R. Tropical",
@@ -17025,7 +17090,7 @@
       "source_workbook": {
         "file": "60m_SWBC_recordings_1960-1989.xlsx",
         "sheet": "60m SWBC recordings 1960-89",
-        "worksheet_row": 263
+        "worksheet_row": 264
       },
       "source": {
         "station_label": "BOLIVIA R. Norte",
@@ -17090,7 +17155,7 @@
       "source_workbook": {
         "file": "60m_SWBC_recordings_1960-1989.xlsx",
         "sheet": "60m SWBC recordings 1960-89",
-        "worksheet_row": 264
+        "worksheet_row": 265
       },
       "source": {
         "station_label": "BRAZIL R. Difusora Jatai",
@@ -17155,7 +17220,7 @@
       "source_workbook": {
         "file": "60m_SWBC_recordings_1960-1989.xlsx",
         "sheet": "60m SWBC recordings 1960-89",
-        "worksheet_row": 265
+        "worksheet_row": 266
       },
       "source": {
         "station_label": "BRAZIL R. Jornal Critica",
@@ -17220,7 +17285,7 @@
       "source_workbook": {
         "file": "60m_SWBC_recordings_1960-1989.xlsx",
         "sheet": "60m SWBC recordings 1960-89",
-        "worksheet_row": 266
+        "worksheet_row": 267
       },
       "source": {
         "station_label": "BOLIVIA R. Norte, Montero",
@@ -17285,7 +17350,7 @@
       "source_workbook": {
         "file": "60m_SWBC_recordings_1960-1989.xlsx",
         "sheet": "60m SWBC recordings 1960-89",
-        "worksheet_row": 267
+        "worksheet_row": 268
       },
       "source": {
         "station_label": "ANGOLA R. Unita via R. Nacional",
@@ -17351,7 +17416,7 @@
       "source_workbook": {
         "file": "60m_SWBC_recordings_1960-1989.xlsx",
         "sheet": "60m SWBC recordings 1960-89",
-        "worksheet_row": 268
+        "worksheet_row": 269
       },
       "source": {
         "station_label": "VENEZUELA R. Continental",
@@ -17416,7 +17481,7 @@
       "source_workbook": {
         "file": "60m_SWBC_recordings_1960-1989.xlsx",
         "sheet": "60m SWBC recordings 1960-89",
-        "worksheet_row": 269
+        "worksheet_row": 270
       },
       "source": {
         "station_label": "ECUADOR R. Difusora del Ecuador",
@@ -17481,7 +17546,7 @@
       "source_workbook": {
         "file": "60m_SWBC_recordings_1960-1989.xlsx",
         "sheet": "60m SWBC recordings 1960-89",
-        "worksheet_row": 270
+        "worksheet_row": 271
       },
       "source": {
         "station_label": "IVORY COAST RTVI",
@@ -17546,7 +17611,7 @@
       "source_workbook": {
         "file": "60m_SWBC_recordings_1960-1989.xlsx",
         "sheet": "60m SWBC recordings 1960-89",
-        "worksheet_row": 271
+        "worksheet_row": 272
       },
       "source": {
         "station_label": "VENEZUELA R. Yaracuy",
@@ -17611,7 +17676,7 @@
       "source_workbook": {
         "file": "60m_SWBC_recordings_1960-1989.xlsx",
         "sheet": "60m SWBC recordings 1960-89",
-        "worksheet_row": 272
+        "worksheet_row": 273
       },
       "source": {
         "station_label": "KIRGHIZ SSR R. Frunze",
@@ -17676,7 +17741,7 @@
       "source_workbook": {
         "file": "60m_SWBC_recordings_1960-1989.xlsx",
         "sheet": "60m SWBC recordings 1960-89",
-        "worksheet_row": 273
+        "worksheet_row": 274
       },
       "source": {
         "station_label": "VENEZUELA R. Yaracuy",
@@ -17741,7 +17806,7 @@
       "source_workbook": {
         "file": "60m_SWBC_recordings_1960-1989.xlsx",
         "sheet": "60m SWBC recordings 1960-89",
-        "worksheet_row": 274
+        "worksheet_row": 275
       },
       "source": {
         "station_label": "VENEZUELA R. Yaracuy",
@@ -17806,7 +17871,7 @@
       "source_workbook": {
         "file": "60m_SWBC_recordings_1960-1989.xlsx",
         "sheet": "60m SWBC recordings 1960-89",
-        "worksheet_row": 275
+        "worksheet_row": 276
       },
       "source": {
         "station_label": "MARSHALL ISLANDS WSZO, R. Marshalls",
@@ -17871,7 +17936,7 @@
       "source_workbook": {
         "file": "60m_SWBC_recordings_1960-1989.xlsx",
         "sheet": "60m SWBC recordings 1960-89",
-        "worksheet_row": 276
+        "worksheet_row": 277
       },
       "source": {
         "station_label": "MARSHALL ISLANDS WSZO, R. Marshalls",
@@ -17936,7 +18001,7 @@
       "source_workbook": {
         "file": "60m_SWBC_recordings_1960-1989.xlsx",
         "sheet": "60m SWBC recordings 1960-89",
-        "worksheet_row": 277
+        "worksheet_row": 278
       },
       "source": {
         "station_label": "VENEZUELA R. Continental, Barinas",
@@ -18001,7 +18066,7 @@
       "source_workbook": {
         "file": "60m_SWBC_recordings_1960-1989.xlsx",
         "sheet": "60m SWBC recordings 1960-89",
-        "worksheet_row": 278
+        "worksheet_row": 279
       },
       "source": {
         "station_label": "COLOMBIA Radio Colosal (ID 1 of 2)",
@@ -18066,7 +18131,7 @@
       "source_workbook": {
         "file": "60m_SWBC_recordings_1960-1989.xlsx",
         "sheet": "60m SWBC recordings 1960-89",
-        "worksheet_row": 279
+        "worksheet_row": 280
       },
       "source": {
         "station_label": "COLOMBIA Radio Colosal (ID 2 of 2)",
@@ -18131,7 +18196,7 @@
       "source_workbook": {
         "file": "60m_SWBC_recordings_1960-1989.xlsx",
         "sheet": "60m SWBC recordings 1960-89",
-        "worksheet_row": 280
+        "worksheet_row": 281
       },
       "source": {
         "station_label": "COLOMBIA Radio Colosal (ID, April 1979?)",
@@ -18196,7 +18261,7 @@
       "source_workbook": {
         "file": "60m_SWBC_recordings_1960-1989.xlsx",
         "sheet": "60m SWBC recordings 1960-89",
-        "worksheet_row": 281
+        "worksheet_row": 282
       },
       "source": {
         "station_label": "COLOMBIA Radio Colosal (ID and tones, April 1979?)",
@@ -18261,7 +18326,7 @@
       "source_workbook": {
         "file": "60m_SWBC_recordings_1960-1989.xlsx",
         "sheet": "60m SWBC recordings 1960-89",
-        "worksheet_row": 282
+        "worksheet_row": 283
       },
       "source": {
         "station_label": "COLOMBIA Radio Colosal, Neiva (Side A)",
@@ -18326,7 +18391,7 @@
       "source_workbook": {
         "file": "60m_SWBC_recordings_1960-1989.xlsx",
         "sheet": "60m SWBC recordings 1960-89",
-        "worksheet_row": 283
+        "worksheet_row": 284
       },
       "source": {
         "station_label": "COLOMBIA Radio Colosal, Neiva (Side B)",
@@ -18391,7 +18456,7 @@
       "source_workbook": {
         "file": "60m_SWBC_recordings_1960-1989.xlsx",
         "sheet": "60m SWBC recordings 1960-89",
-        "worksheet_row": 284
+        "worksheet_row": 285
       },
       "source": {
         "station_label": "BRAZIL R. Nacional Porto Velho",
@@ -18456,7 +18521,7 @@
       "source_workbook": {
         "file": "60m_SWBC_recordings_1960-1989.xlsx",
         "sheet": "60m SWBC recordings 1960-89",
-        "worksheet_row": 285
+        "worksheet_row": 286
       },
       "source": {
         "station_label": "CLANDESTINE Voz de Verdade",
@@ -18522,7 +18587,7 @@
       "source_workbook": {
         "file": "60m_SWBC_recordings_1960-1989.xlsx",
         "sheet": "60m SWBC recordings 1960-89",
-        "worksheet_row": 286
+        "worksheet_row": 287
       },
       "source": {
         "station_label": "PERU R. Madre de Dios",
@@ -18587,7 +18652,7 @@
       "source_workbook": {
         "file": "60m_SWBC_recordings_1960-1989.xlsx",
         "sheet": "60m SWBC recordings 1960-89",
-        "worksheet_row": 287
+        "worksheet_row": 288
       },
       "source": {
         "station_label": "PERU R. Madre de Dios",
@@ -18652,7 +18717,7 @@
       "source_workbook": {
         "file": "60m_SWBC_recordings_1960-1989.xlsx",
         "sheet": "60m SWBC recordings 1960-89",
-        "worksheet_row": 288
+        "worksheet_row": 289
       },
       "source": {
         "station_label": "BRAZIL R. Marajoara",
@@ -18717,7 +18782,7 @@
       "source_workbook": {
         "file": "60m_SWBC_recordings_1960-1989.xlsx",
         "sheet": "60m SWBC recordings 1960-89",
-        "worksheet_row": 289
+        "worksheet_row": 290
       },
       "source": {
         "station_label": "PERU R. Cultural Amauta",
@@ -18782,7 +18847,7 @@
       "source_workbook": {
         "file": "60m_SWBC_recordings_1960-1989.xlsx",
         "sheet": "60m SWBC recordings 1960-89",
-        "worksheet_row": 290
+        "worksheet_row": 291
       },
       "source": {
         "station_label": "BRAZIL R. Marajoara",
@@ -18847,7 +18912,7 @@
       "source_workbook": {
         "file": "60m_SWBC_recordings_1960-1989.xlsx",
         "sheet": "60m SWBC recordings 1960-89",
-        "worksheet_row": 291
+        "worksheet_row": 292
       },
       "source": {
         "station_label": "ECUADOR R. Federacion",
@@ -18912,7 +18977,7 @@
       "source_workbook": {
         "file": "60m_SWBC_recordings_1960-1989.xlsx",
         "sheet": "60m SWBC recordings 1960-89",
-        "worksheet_row": 292
+        "worksheet_row": 293
       },
       "source": {
         "station_label": "DOMINICAN REPUBLIC R. Cima Cien",
@@ -18977,7 +19042,7 @@
       "source_workbook": {
         "file": "60m_SWBC_recordings_1960-1989.xlsx",
         "sheet": "60m SWBC recordings 1960-89",
-        "worksheet_row": 293
+        "worksheet_row": 294
       },
       "source": {
         "station_label": "BOLIVIA R. Juan 23",
@@ -19042,7 +19107,7 @@
       "source_workbook": {
         "file": "60m_SWBC_recordings_1960-1989.xlsx",
         "sheet": "60m SWBC recordings 1960-89",
-        "worksheet_row": 294
+        "worksheet_row": 295
       },
       "source": {
         "station_label": "SOUTHWEST AFRICA R. Southwest Africa",
@@ -19107,7 +19172,7 @@
       "source_workbook": {
         "file": "60m_SWBC_recordings_1960-1989.xlsx",
         "sheet": "60m SWBC recordings 1960-89",
-        "worksheet_row": 295
+        "worksheet_row": 296
       },
       "source": {
         "station_label": "HONDURAS R. Landia",
@@ -19172,7 +19237,7 @@
       "source_workbook": {
         "file": "60m_SWBC_recordings_1960-1989.xlsx",
         "sheet": "60m SWBC recordings 1960-89",
-        "worksheet_row": 296
+        "worksheet_row": 297
       },
       "source": {
         "station_label": "BRAZIL R. Poti",
@@ -19237,7 +19302,7 @@
       "source_workbook": {
         "file": "60m_SWBC_recordings_1960-1989.xlsx",
         "sheet": "60m SWBC recordings 1960-89",
-        "worksheet_row": 297
+        "worksheet_row": 298
       },
       "source": {
         "station_label": "BOLIVIA R. Juan 23",
@@ -19302,7 +19367,7 @@
       "source_workbook": {
         "file": "60m_SWBC_recordings_1960-1989.xlsx",
         "sheet": "60m SWBC recordings 1960-89",
-        "worksheet_row": 298
+        "worksheet_row": 299
       },
       "source": {
         "station_label": "COLOMBIA R. Santa Fe",
@@ -19367,7 +19432,7 @@
       "source_workbook": {
         "file": "60m_SWBC_recordings_1960-1989.xlsx",
         "sheet": "60m SWBC recordings 1960-89",
-        "worksheet_row": 299
+        "worksheet_row": 300
       },
       "source": {
         "station_label": "PERU La Voz de Cutervo",
@@ -19432,7 +19497,7 @@
       "source_workbook": {
         "file": "60m_SWBC_recordings_1960-1989.xlsx",
         "sheet": "60m SWBC recordings 1960-89",
-        "worksheet_row": 300
+        "worksheet_row": 301
       },
       "source": {
         "station_label": "PERU R. San Miguel",
@@ -19497,7 +19562,7 @@
       "source_workbook": {
         "file": "60m_SWBC_recordings_1960-1989.xlsx",
         "sheet": "60m SWBC recordings 1960-89",
-        "worksheet_row": 301
+        "worksheet_row": 302
       },
       "source": {
         "station_label": "VENEZUELA Radio Rumbos and Ecos del Torbes",
@@ -19563,7 +19628,7 @@
       "source_workbook": {
         "file": "60m_SWBC_recordings_1960-1989.xlsx",
         "sheet": "60m SWBC recordings 1960-89",
-        "worksheet_row": 302
+        "worksheet_row": 303
       },
       "source": {
         "station_label": "VENEZUELA Radio Rumbos, Caracas",
@@ -19628,7 +19693,7 @@
       "source_workbook": {
         "file": "60m_SWBC_recordings_1960-1989.xlsx",
         "sheet": "60m SWBC recordings 1960-89",
-        "worksheet_row": 303
+        "worksheet_row": 304
       },
       "source": {
         "station_label": "ANGOLA Emisora Regional de Cabinda",
@@ -19693,7 +19758,7 @@
       "source_workbook": {
         "file": "60m_SWBC_recordings_1960-1989.xlsx",
         "sheet": "60m SWBC recordings 1960-89",
-        "worksheet_row": 304
+        "worksheet_row": 305
       },
       "source": {
         "station_label": "CLANDESTINE A Voz de Resistencia do Gallo Negro",
@@ -19759,7 +19824,7 @@
       "source_workbook": {
         "file": "60m_SWBC_recordings_1960-1989.xlsx",
         "sheet": "60m SWBC recordings 1960-89",
-        "worksheet_row": 305
+        "worksheet_row": 306
       },
       "source": {
         "station_label": "BRAZIL R. Timbira",
@@ -19824,7 +19889,7 @@
       "source_workbook": {
         "file": "60m_SWBC_recordings_1960-1989.xlsx",
         "sheet": "60m SWBC recordings 1960-89",
-        "worksheet_row": 306
+        "worksheet_row": 307
       },
       "source": {
         "station_label": "COLOMBIA Ondas del Orteguaza",
@@ -19889,7 +19954,7 @@
       "source_workbook": {
         "file": "60m_SWBC_recordings_1960-1989.xlsx",
         "sheet": "60m SWBC recordings 1960-89",
-        "worksheet_row": 307
+        "worksheet_row": 308
       },
       "source": {
         "station_label": "BRAZIL Radio Iguatemi, Osasco (SP)",
@@ -19954,7 +20019,7 @@
       "source_workbook": {
         "file": "60m_SWBC_recordings_1960-1989.xlsx",
         "sheet": "60m SWBC recordings 1960-89",
-        "worksheet_row": 308
+        "worksheet_row": 309
       },
       "source": {
         "station_label": "TADZHIK SSR R. Dushanbe",
@@ -20019,7 +20084,7 @@
       "source_workbook": {
         "file": "60m_SWBC_recordings_1960-1989.xlsx",
         "sheet": "60m SWBC recordings 1960-89",
-        "worksheet_row": 309
+        "worksheet_row": 310
       },
       "source": {
         "station_label": "ECUADOR R. Difusora Tarqui",
@@ -20084,7 +20149,7 @@
       "source_workbook": {
         "file": "60m_SWBC_recordings_1960-1989.xlsx",
         "sheet": "60m SWBC recordings 1960-89",
-        "worksheet_row": 310
+        "worksheet_row": 311
       },
       "source": {
         "station_label": "UGANDA R. Uganda",
@@ -20149,7 +20214,7 @@
       "source_workbook": {
         "file": "60m_SWBC_recordings_1960-1989.xlsx",
         "sheet": "60m SWBC recordings 1960-89",
-        "worksheet_row": 311
+        "worksheet_row": 312
       },
       "source": {
         "station_label": "SWAZILAND Swazi Music Radio",
@@ -20214,7 +20279,7 @@
       "source_workbook": {
         "file": "60m_SWBC_recordings_1960-1989.xlsx",
         "sheet": "60m SWBC recordings 1960-89",
-        "worksheet_row": 312
+        "worksheet_row": 313
       },
       "source": {
         "station_label": "VENEZUELA Ecos del Torbes, San Cristobal",
@@ -20279,7 +20344,7 @@
       "source_workbook": {
         "file": "60m_SWBC_recordings_1960-1989.xlsx",
         "sheet": "60m SWBC recordings 1960-89",
-        "worksheet_row": 313
+        "worksheet_row": 314
       },
       "source": {
         "station_label": "VENEZUELA Ecos del Torbes, San Cristobal (Part A)",
@@ -20344,7 +20409,7 @@
       "source_workbook": {
         "file": "60m_SWBC_recordings_1960-1989.xlsx",
         "sheet": "60m SWBC recordings 1960-89",
-        "worksheet_row": 314
+        "worksheet_row": 315
       },
       "source": {
         "station_label": "VENEZUELA Ecos del Torbes, San Cristobal (Part B)",
@@ -20409,7 +20474,7 @@
       "source_workbook": {
         "file": "60m_SWBC_recordings_1960-1989.xlsx",
         "sheet": "60m SWBC recordings 1960-89",
-        "worksheet_row": 315
+        "worksheet_row": 316
       },
       "source": {
         "station_label": "VENEZUELA Ecos del Torbes",
@@ -20474,7 +20539,7 @@
       "source_workbook": {
         "file": "60m_SWBC_recordings_1960-1989.xlsx",
         "sheet": "60m SWBC recordings 1960-89",
-        "worksheet_row": 316
+        "worksheet_row": 317
       },
       "source": {
         "station_label": "VENEZUELA Radio Barquisimeto",
@@ -20539,7 +20604,7 @@
       "source_workbook": {
         "file": "60m_SWBC_recordings_1960-1989.xlsx",
         "sheet": "60m SWBC recordings 1960-89",
-        "worksheet_row": 317
+        "worksheet_row": 318
       },
       "source": {
         "station_label": "SURINAM Radio Apintie (sign-on)",
@@ -20605,7 +20670,7 @@
       "source_workbook": {
         "file": "60m_SWBC_recordings_1960-1989.xlsx",
         "sheet": "60m SWBC recordings 1960-89",
-        "worksheet_row": 318
+        "worksheet_row": 319
       },
       "source": {
         "station_label": "PERU R. Ancash",
@@ -20670,7 +20735,7 @@
       "source_workbook": {
         "file": "60m_SWBC_recordings_1960-1989.xlsx",
         "sheet": "60m SWBC recordings 1960-89",
-        "worksheet_row": 319
+        "worksheet_row": 320
       },
       "source": {
         "station_label": "ECUADOR R. Bahai",
@@ -20735,7 +20800,7 @@
       "source_workbook": {
         "file": "60m_SWBC_recordings_1960-1989.xlsx",
         "sheet": "60m SWBC recordings 1960-89",
-        "worksheet_row": 320
+        "worksheet_row": 321
       },
       "source": {
         "station_label": "INDIA AIR - ECUADOR R. Bahai",
@@ -20801,7 +20866,7 @@
       "source_workbook": {
         "file": "60m_SWBC_recordings_1960-1989.xlsx",
         "sheet": "60m SWBC recordings 1960-89",
-        "worksheet_row": 321
+        "worksheet_row": 322
       },
       "source": {
         "station_label": "INDIA AIR Madras",
@@ -20866,7 +20931,7 @@
       "source_workbook": {
         "file": "60m_SWBC_recordings_1960-1989.xlsx",
         "sheet": "60m SWBC recordings 1960-89",
-        "worksheet_row": 322
+        "worksheet_row": 323
       },
       "source": {
         "station_label": "PERU R. Andina",
@@ -20931,7 +20996,7 @@
       "source_workbook": {
         "file": "60m_SWBC_recordings_1960-1989.xlsx",
         "sheet": "60m SWBC recordings 1960-89",
-        "worksheet_row": 323
+        "worksheet_row": 324
       },
       "source": {
         "station_label": "PERU R. Andina",
@@ -20996,7 +21061,7 @@
       "source_workbook": {
         "file": "60m_SWBC_recordings_1960-1989.xlsx",
         "sheet": "60m SWBC recordings 1960-89",
-        "worksheet_row": 324
+        "worksheet_row": 325
       },
       "source": {
         "station_label": "PERU R. Andina",
@@ -21061,7 +21126,7 @@
       "source_workbook": {
         "file": "60m_SWBC_recordings_1960-1989.xlsx",
         "sheet": "60m SWBC recordings 1960-89",
-        "worksheet_row": 325
+        "worksheet_row": 326
       },
       "source": {
         "station_label": "ECUADOR R. Bahai",
@@ -21126,7 +21191,7 @@
       "source_workbook": {
         "file": "60m_SWBC_recordings_1960-1989.xlsx",
         "sheet": "60m SWBC recordings 1960-89",
-        "worksheet_row": 326
+        "worksheet_row": 327
       },
       "source": {
         "station_label": "ECUADOR R. Bahai",
@@ -21191,7 +21256,7 @@
       "source_workbook": {
         "file": "60m_SWBC_recordings_1960-1989.xlsx",
         "sheet": "60m SWBC recordings 1960-89",
-        "worksheet_row": 327
+        "worksheet_row": 328
       },
       "source": {
         "station_label": "SOUTH AFRICA ZUO time station",
@@ -21257,7 +21322,7 @@
       "source_workbook": {
         "file": "60m_SWBC_recordings_1960-1989.xlsx",
         "sheet": "60m SWBC recordings 1960-89",
-        "worksheet_row": 328
+        "worksheet_row": 329
       },
       "source": {
         "station_label": "HAWAII WWVH (time station)",
@@ -21323,7 +21388,7 @@
       "source_workbook": {
         "file": "60m_SWBC_recordings_1960-1989.xlsx",
         "sheet": "60m SWBC recordings 1960-89",
-        "worksheet_row": 329
+        "worksheet_row": 330
       },
       "source": {
         "station_label": "USA WWV",
@@ -21388,7 +21453,7 @@
       "source_workbook": {
         "file": "60m_SWBC_recordings_1960-1989.xlsx",
         "sheet": "60m SWBC recordings 1960-89",
-        "worksheet_row": 330
+        "worksheet_row": 331
       },
       "source": {
         "station_label": "ITALY IBF time station",
@@ -21454,7 +21519,7 @@
       "source_workbook": {
         "file": "60m_SWBC_recordings_1960-1989.xlsx",
         "sheet": "60m SWBC recordings 1960-89",
-        "worksheet_row": 331
+        "worksheet_row": 332
       },
       "source": {
         "station_label": "USA WWV",
@@ -21519,7 +21584,7 @@
       "source_workbook": {
         "file": "60m_SWBC_recordings_1960-1989.xlsx",
         "sheet": "60m SWBC recordings 1960-89",
-        "worksheet_row": 332
+        "worksheet_row": 333
       },
       "source": {
         "station_label": "AUSTRALIA VNG time station",
@@ -21585,7 +21650,7 @@
       "source_workbook": {
         "file": "60m_SWBC_recordings_1960-1989.xlsx",
         "sheet": "60m SWBC recordings 1960-89",
-        "worksheet_row": 333
+        "worksheet_row": 334
       },
       "source": {
         "station_label": "USA WWV",
@@ -21650,7 +21715,7 @@
       "source_workbook": {
         "file": "60m_SWBC_recordings_1960-1989.xlsx",
         "sheet": "60m SWBC recordings 1960-89",
-        "worksheet_row": 334
+        "worksheet_row": 335
       },
       "source": {
         "station_label": "BOLIVIA R. Libertad",
@@ -21715,7 +21780,7 @@
       "source_workbook": {
         "file": "60m_SWBC_recordings_1960-1989.xlsx",
         "sheet": "60m SWBC recordings 1960-89",
-        "worksheet_row": 335
+        "worksheet_row": 336
       },
       "source": {
         "station_label": "BOLIVIA R. Difusora Cristal",
@@ -21780,7 +21845,7 @@
       "source_workbook": {
         "file": "60m_SWBC_recordings_1960-1989.xlsx",
         "sheet": "60m SWBC recordings 1960-89",
-        "worksheet_row": 336
+        "worksheet_row": 337
       },
       "source": {
         "station_label": "NEPAL R. Nepal",
@@ -21845,7 +21910,7 @@
       "source_workbook": {
         "file": "60m_SWBC_recordings_1960-1989.xlsx",
         "sheet": "60m SWBC recordings 1960-89",
-        "worksheet_row": 337
+        "worksheet_row": 338
       },
       "source": {
         "station_label": "MALAYSIA RTM Sibu",
@@ -21910,7 +21975,7 @@
       "source_workbook": {
         "file": "60m_SWBC_recordings_1960-1989.xlsx",
         "sheet": "60m SWBC recordings 1960-89",
-        "worksheet_row": 338
+        "worksheet_row": 339
       },
       "source": {
         "station_label": "SURINAM R. Apintie",
@@ -21975,7 +22040,7 @@
       "source_workbook": {
         "file": "60m_SWBC_recordings_1960-1989.xlsx",
         "sheet": "60m SWBC recordings 1960-89",
-        "worksheet_row": 339
+        "worksheet_row": 340
       },
       "source": {
         "station_label": "SURINAM R. Apintie",
@@ -22040,7 +22105,7 @@
       "source_workbook": {
         "file": "60m_SWBC_recordings_1960-1989.xlsx",
         "sheet": "60m SWBC recordings 1960-89",
-        "worksheet_row": 340
+        "worksheet_row": 341
       },
       "source": {
         "station_label": "PERU R. Horizonte",
@@ -22105,7 +22170,7 @@
       "source_workbook": {
         "file": "60m_SWBC_recordings_1960-1989.xlsx",
         "sheet": "60m SWBC recordings 1960-89",
-        "worksheet_row": 341
+        "worksheet_row": 342
       },
       "source": {
         "station_label": "CAMEROON R. Garoua",
@@ -22170,7 +22235,7 @@
       "source_workbook": {
         "file": "60m_SWBC_recordings_1960-1989.xlsx",
         "sheet": "60m SWBC recordings 1960-89",
-        "worksheet_row": 342
+        "worksheet_row": 343
       },
       "source": {
         "station_label": "CAMEROON R. Garoua",
@@ -22235,7 +22300,7 @@
       "source_workbook": {
         "file": "60m_SWBC_recordings_1960-1989.xlsx",
         "sheet": "60m SWBC recordings 1960-89",
-        "worksheet_row": 343
+        "worksheet_row": 344
       },
       "source": {
         "station_label": "COLOMBIA R. Surcolombiana",
@@ -22295,12 +22360,77 @@
       }
     },
     {
+      "recording_id": "rec-000412",
+      "inventory_id": 412,
+      "source_workbook": {
+        "file": "60m_SWBC_recordings_1960-1989.xlsx",
+        "sheet": "60m SWBC recordings 1960-89",
+        "worksheet_row": 345
+      },
+      "source": {
+        "station_label": "CAMEROON R. Garoua",
+        "frequency_label": "5010",
+        "recording_date_label": "1982",
+        "time_label": null,
+        "date_certainty": "Year only",
+        "audio_url": "https://archive.org/download/cameroun-5010-radio-garoua-id-eg-fr-na-s-on-vern-pgm-1982-han/Cameroun_5010_Radio%20Garoua_ID%20EG_FR_NA_s_on_vern%20pgm_1982_HAN.mp3",
+        "archive_page": "https://archive.org/details/cameroun-5010-radio-garoua-id-eg-fr-na-s-on-vern-pgm-1982-han",
+        "collection": "La Galena del Sur (Horacio Nigro Geolkiewsky), Archive.org",
+        "notes": "License CC BY-ND 4.0 (play unaltered). The item description credits a Grupo DX del Uruguay DXpedition at Jaureguiberry, Uruguay; it also mentions 7240 kHz. Year from the item's title and date field."
+      },
+      "classification": {
+        "naswa_entity": "CAMEROON",
+        "continent": "AF",
+        "transmitter_locality": "Garoua",
+        "naswa_edition": "2026-01-24",
+        "status_label": "Mapped - documented label",
+        "qualified_inventory": true,
+        "mapping_notes": "Mapped from the existing recordist/archive station label to the NASWA entity. This is not a new human-listening verification.",
+        "definition_url": "https://naswa.net/newsite/wp-content/uploads/resources/NASWA_Country_List_Booklet-2026.pdf",
+        "evidence_label": "https://archive.org/details/cameroun-5010-radio-garoua-id-eg-fr-na-s-on-vern-pgm-1982-han",
+        "frequency_scope_label": "Core 4750-5060 kHz",
+        "qualified_core_band": true
+      },
+      "normalization": {
+        "numeric_frequency_mentions_hz": [
+          5010000
+        ],
+        "frequency_sort_key_hz": 5010000,
+        "frequency_review_required": true,
+        "multiple_numeric_frequency_mentions": false,
+        "frequency_mention_basis": "unreviewed_source_label",
+        "approved_carrier_hz": null,
+        "recording_date_normalization_status": "unreviewed",
+        "recording_time_meaning": "unreviewed",
+        "confirmed_recording_start_gmt": null,
+        "continuous_time_mapping_verified": false
+      },
+      "curation": {
+        "metadata_review": "pending",
+        "rights_access_review": "pending",
+        "media_review": "pending",
+        "segment_review": "pending",
+        "reviewer": null,
+        "reviewed_at": null
+      },
+      "publication": {
+        "standard_mode_inventory_candidate": true,
+        "publish_eligible": false,
+        "blockers": [
+          "metadata_publication_review_pending",
+          "rights_access_review_pending",
+          "media_playback_seek_review_pending",
+          "segment_applicability_review_pending"
+        ]
+      }
+    },
+    {
       "recording_id": "rec-000254",
       "inventory_id": 254,
       "source_workbook": {
         "file": "60m_SWBC_recordings_1960-1989.xlsx",
         "sheet": "60m SWBC recordings 1960-89",
-        "worksheet_row": 344
+        "worksheet_row": 346
       },
       "source": {
         "station_label": "MADAGASCAR R. Madagascara",
@@ -22365,7 +22495,7 @@
       "source_workbook": {
         "file": "60m_SWBC_recordings_1960-1989.xlsx",
         "sheet": "60m SWBC recordings 1960-89",
-        "worksheet_row": 345
+        "worksheet_row": 347
       },
       "source": {
         "station_label": "MADAGASCAR R. Madagascara",
@@ -22430,7 +22560,7 @@
       "source_workbook": {
         "file": "60m_SWBC_recordings_1960-1989.xlsx",
         "sheet": "60m SWBC recordings 1960-89",
-        "worksheet_row": 346
+        "worksheet_row": 348
       },
       "source": {
         "station_label": "ECUADOR Radiofonicas Populares",
@@ -22496,7 +22626,7 @@
       "source_workbook": {
         "file": "60m_SWBC_recordings_1960-1989.xlsx",
         "sheet": "60m SWBC recordings 1960-89",
-        "worksheet_row": 347
+        "worksheet_row": 349
       },
       "source": {
         "station_label": "PERU R. Moyobamba",
@@ -22561,7 +22691,7 @@
       "source_workbook": {
         "file": "60m_SWBC_recordings_1960-1989.xlsx",
         "sheet": "60m SWBC recordings 1960-89",
-        "worksheet_row": 348
+        "worksheet_row": 350
       },
       "source": {
         "station_label": "ECUADOR Radiofonicas Populares",
@@ -22626,7 +22756,7 @@
       "source_workbook": {
         "file": "60m_SWBC_recordings_1960-1989.xlsx",
         "sheet": "60m SWBC recordings 1960-89",
-        "worksheet_row": 349
+        "worksheet_row": 351
       },
       "source": {
         "station_label": "BRAZIL R. Cultura Cuiaba",
@@ -22691,7 +22821,7 @@
       "source_workbook": {
         "file": "60m_SWBC_recordings_1960-1989.xlsx",
         "sheet": "60m SWBC recordings 1960-89",
-        "worksheet_row": 350
+        "worksheet_row": 352
       },
       "source": {
         "station_label": "CLANDESTINE R. Truth",
@@ -22757,7 +22887,7 @@
       "source_workbook": {
         "file": "60m_SWBC_recordings_1960-1989.xlsx",
         "sheet": "60m SWBC recordings 1960-89",
-        "worksheet_row": 351
+        "worksheet_row": 353
       },
       "source": {
         "station_label": "CLANDESTINE R. Truth",
@@ -22823,7 +22953,7 @@
       "source_workbook": {
         "file": "60m_SWBC_recordings_1960-1989.xlsx",
         "sheet": "60m SWBC recordings 1960-89",
-        "worksheet_row": 352
+        "worksheet_row": 354
       },
       "source": {
         "station_label": "PERU Estacion Tarapoto",
@@ -22888,7 +23018,7 @@
       "source_workbook": {
         "file": "60m_SWBC_recordings_1960-1989.xlsx",
         "sheet": "60m SWBC recordings 1960-89",
-        "worksheet_row": 353
+        "worksheet_row": 355
       },
       "source": {
         "station_label": "COLOMBIA Ecos del Atrato",
@@ -22953,7 +23083,7 @@
       "source_workbook": {
         "file": "60m_SWBC_recordings_1960-1989.xlsx",
         "sheet": "60m SWBC recordings 1960-89",
-        "worksheet_row": 354
+        "worksheet_row": 356
       },
       "source": {
         "station_label": "NIGER ORTN",
@@ -23018,7 +23148,7 @@
       "source_workbook": {
         "file": "60m_SWBC_recordings_1960-1989.xlsx",
         "sheet": "60m SWBC recordings 1960-89",
-        "worksheet_row": 355
+        "worksheet_row": 357
       },
       "source": {
         "station_label": "NIGER ORTN",
@@ -23083,7 +23213,7 @@
       "source_workbook": {
         "file": "60m_SWBC_recordings_1960-1989.xlsx",
         "sheet": "60m SWBC recordings 1960-89",
-        "worksheet_row": 356
+        "worksheet_row": 358
       },
       "source": {
         "station_label": "SOLOMON ISLANDS SIBC",
@@ -23148,7 +23278,7 @@
       "source_workbook": {
         "file": "60m_SWBC_recordings_1960-1989.xlsx",
         "sheet": "60m SWBC recordings 1960-89",
-        "worksheet_row": 357
+        "worksheet_row": 359
       },
       "source": {
         "station_label": "SOLOMON ISLANDS SIBC-R Happy Isles",
@@ -23213,7 +23343,7 @@
       "source_workbook": {
         "file": "60m_SWBC_recordings_1960-1989.xlsx",
         "sheet": "60m SWBC recordings 1960-89",
-        "worksheet_row": 358
+        "worksheet_row": 360
       },
       "source": {
         "station_label": "NIGER ORTN",
@@ -23278,7 +23408,7 @@
       "source_workbook": {
         "file": "60m_SWBC_recordings_1960-1989.xlsx",
         "sheet": "60m SWBC recordings 1960-89",
-        "worksheet_row": 359
+        "worksheet_row": 361
       },
       "source": {
         "station_label": "BHUTAN BBS",
@@ -23343,7 +23473,7 @@
       "source_workbook": {
         "file": "60m_SWBC_recordings_1960-1989.xlsx",
         "sheet": "60m SWBC recordings 1960-89",
-        "worksheet_row": 360
+        "worksheet_row": 362
       },
       "source": {
         "station_label": "BRAZIL R. Borborema",
@@ -23408,7 +23538,7 @@
       "source_workbook": {
         "file": "60m_SWBC_recordings_1960-1989.xlsx",
         "sheet": "60m SWBC recordings 1960-89",
-        "worksheet_row": 361
+        "worksheet_row": 363
       },
       "source": {
         "station_label": "PERU R. Quillabamba",
@@ -23473,7 +23603,7 @@
       "source_workbook": {
         "file": "60m_SWBC_recordings_1960-1989.xlsx",
         "sheet": "60m SWBC recordings 1960-89",
-        "worksheet_row": 362
+        "worksheet_row": 364
       },
       "source": {
         "station_label": "BENIN R. Parakou",
@@ -23538,7 +23668,7 @@
       "source_workbook": {
         "file": "60m_SWBC_recordings_1960-1989.xlsx",
         "sheet": "60m SWBC recordings 1960-89",
-        "worksheet_row": 363
+        "worksheet_row": 365
       },
       "source": {
         "station_label": "CUBA R. Rebelde",
@@ -23603,7 +23733,7 @@
       "source_workbook": {
         "file": "60m_SWBC_recordings_1960-1989.xlsx",
         "sheet": "60m SWBC recordings 1960-89",
-        "worksheet_row": 364
+        "worksheet_row": 366
       },
       "source": {
         "station_label": "UGANDA R. Uganda",
@@ -23668,7 +23798,7 @@
       "source_workbook": {
         "file": "60m_SWBC_recordings_1960-1989.xlsx",
         "sheet": "60m SWBC recordings 1960-89",
-        "worksheet_row": 365
+        "worksheet_row": 367
       },
       "source": {
         "station_label": "VENEZUELA R. Reloj Continente",
@@ -23733,7 +23863,7 @@
       "source_workbook": {
         "file": "60m_SWBC_recordings_1960-1989.xlsx",
         "sheet": "60m SWBC recordings 1960-89",
-        "worksheet_row": 366
+        "worksheet_row": 368
       },
       "source": {
         "station_label": "PERU R. Los Andes",
@@ -23798,7 +23928,7 @@
       "source_workbook": {
         "file": "60m_SWBC_recordings_1960-1989.xlsx",
         "sheet": "60m SWBC recordings 1960-89",
-        "worksheet_row": 367
+        "worksheet_row": 369
       },
       "source": {
         "station_label": "PERU Radio Los Andes, Huamachuco",
@@ -23863,7 +23993,7 @@
       "source_workbook": {
         "file": "60m_SWBC_recordings_1960-1989.xlsx",
         "sheet": "60m SWBC recordings 1960-89",
-        "worksheet_row": 368
+        "worksheet_row": 370
       },
       "source": {
         "station_label": "COSTA RICA R. Impacto",
@@ -23928,7 +24058,7 @@
       "source_workbook": {
         "file": "60m_SWBC_recordings_1960-1989.xlsx",
         "sheet": "60m SWBC recordings 1960-89",
-        "worksheet_row": 369
+        "worksheet_row": 371
       },
       "source": {
         "station_label": "ANGOLA Emisora Regional da Cabinda",
@@ -23993,7 +24123,7 @@
       "source_workbook": {
         "file": "60m_SWBC_recordings_1960-1989.xlsx",
         "sheet": "60m SWBC recordings 1960-89",
-        "worksheet_row": 370
+        "worksheet_row": 372
       },
       "source": {
         "station_label": "PERU R. Imagen",
@@ -24058,7 +24188,7 @@
       "source_workbook": {
         "file": "60m_SWBC_recordings_1960-1989.xlsx",
         "sheet": "60m SWBC recordings 1960-89",
-        "worksheet_row": 371
+        "worksheet_row": 373
       },
       "source": {
         "station_label": "CENTRAL AFRICAN REPUBLIC R. Centrafricaine",
@@ -24123,7 +24253,7 @@
       "source_workbook": {
         "file": "60m_SWBC_recordings_1960-1989.xlsx",
         "sheet": "60m SWBC recordings 1960-89",
-        "worksheet_row": 372
+        "worksheet_row": 374
       },
       "source": {
         "station_label": "CENTRAL AFRICAN REP R. Centrafrique - La Voix du Republic Centrafricaine",
@@ -24188,7 +24318,7 @@
       "source_workbook": {
         "file": "60m_SWBC_recordings_1960-1989.xlsx",
         "sheet": "60m SWBC recordings 1960-89",
-        "worksheet_row": 373
+        "worksheet_row": 375
       },
       "source": {
         "station_label": "CENTRAL AFRICAN REPUBLIC Radiodiffusion Centrafricaine (sign-off)",
@@ -24253,7 +24383,7 @@
       "source_workbook": {
         "file": "60m_SWBC_recordings_1960-1989.xlsx",
         "sheet": "60m SWBC recordings 1960-89",
-        "worksheet_row": 374
+        "worksheet_row": 376
       },
       "source": {
         "station_label": "CENTRAL AFRICAN REPUBLIC Radiodiffusion Nationale Centrafricaine",
@@ -24318,7 +24448,7 @@
       "source_workbook": {
         "file": "60m_SWBC_recordings_1960-1989.xlsx",
         "sheet": "60m SWBC recordings 1960-89",
-        "worksheet_row": 375
+        "worksheet_row": 377
       },
       "source": {
         "station_label": "SUDAN R. Omdurman",
@@ -24383,7 +24513,7 @@
       "source_workbook": {
         "file": "60m_SWBC_recordings_1960-1989.xlsx",
         "sheet": "60m SWBC recordings 1960-89",
-        "worksheet_row": 376
+        "worksheet_row": 378
       },
       "source": {
         "station_label": "CLANDESTINE La Voz de la Uno",
@@ -24449,7 +24579,7 @@
       "source_workbook": {
         "file": "60m_SWBC_recordings_1960-1989.xlsx",
         "sheet": "60m SWBC recordings 1960-89",
-        "worksheet_row": 377
+        "worksheet_row": 379
       },
       "source": {
         "station_label": "VENEZUELA R. Maturin",
@@ -24514,7 +24644,7 @@
       "source_workbook": {
         "file": "60m_SWBC_recordings_1960-1989.xlsx",
         "sheet": "60m SWBC recordings 1960-89",
-        "worksheet_row": 378
+        "worksheet_row": 380
       },
       "source": {
         "station_label": "ECUADOR La Voz de Upano",
@@ -24579,7 +24709,7 @@
       "source_workbook": {
         "file": "60m_SWBC_recordings_1960-1989.xlsx",
         "sheet": "60m SWBC recordings 1960-89",
-        "worksheet_row": 379
+        "worksheet_row": 381
       },
       "source": {
         "station_label": "GEORGIAN SSR Tbilisi",
@@ -24644,7 +24774,7 @@
       "source_workbook": {
         "file": "60m_SWBC_recordings_1960-1989.xlsx",
         "sheet": "60m SWBC recordings 1960-89",
-        "worksheet_row": 380
+        "worksheet_row": 382
       },
       "source": {
         "station_label": "RUSSIA R. Alla, St Petersburg",
@@ -24709,7 +24839,7 @@
       "source_workbook": {
         "file": "60m_SWBC_recordings_1960-1989.xlsx",
         "sheet": "60m SWBC recordings 1960-89",
-        "worksheet_row": 381
+        "worksheet_row": 383
       },
       "source": {
         "station_label": "ANGOLA Emissora Regional do Benguela",
@@ -24774,7 +24904,7 @@
       "source_workbook": {
         "file": "60m_SWBC_recordings_1960-1989.xlsx",
         "sheet": "60m SWBC recordings 1960-89",
-        "worksheet_row": 382
+        "worksheet_row": 384
       },
       "source": {
         "station_label": "PORTUGUESE GUINEA Emisora da Guine Portuguesa, Bissau",
@@ -24840,7 +24970,7 @@
       "source_workbook": {
         "file": "60m_SWBC_recordings_1960-1989.xlsx",
         "sheet": "60m SWBC recordings 1960-89",
-        "worksheet_row": 383
+        "worksheet_row": 385
       },
       "source": {
         "station_label": "GUINEA BISSAU R. Difusora Nacional",
@@ -24905,7 +25035,7 @@
       "source_workbook": {
         "file": "60m_SWBC_recordings_1960-1989.xlsx",
         "sheet": "60m SWBC recordings 1960-89",
-        "worksheet_row": 384
+        "worksheet_row": 386
       },
       "source": {
         "station_label": "GUINEA BISSAU R. Difusora Nacional",
@@ -24970,7 +25100,7 @@
       "source_workbook": {
         "file": "60m_SWBC_recordings_1960-1989.xlsx",
         "sheet": "60m SWBC recordings 1960-89",
-        "worksheet_row": 385
+        "worksheet_row": 387
       },
       "source": {
         "station_label": "GUINEA BISSAU R. Difusao Nacional",
@@ -25035,7 +25165,7 @@
       "source_workbook": {
         "file": "60m_SWBC_recordings_1960-1989.xlsx",
         "sheet": "60m SWBC recordings 1960-89",
-        "worksheet_row": 386
+        "worksheet_row": 388
       },
       "source": {
         "station_label": "ANGOLA Emisora Regional de Benguela",
@@ -25100,7 +25230,7 @@
       "source_workbook": {
         "file": "60m_SWBC_recordings_1960-1989.xlsx",
         "sheet": "60m SWBC recordings 1960-89",
-        "worksheet_row": 387
+        "worksheet_row": 389
       },
       "source": {
         "station_label": "ANGOLA Emisora Regional de Benguela",
@@ -25165,7 +25295,7 @@
       "source_workbook": {
         "file": "60m_SWBC_recordings_1960-1989.xlsx",
         "sheet": "60m SWBC recordings 1960-89",
-        "worksheet_row": 388
+        "worksheet_row": 390
       },
       "source": {
         "station_label": "PERU R. Rioja",
@@ -25230,7 +25360,7 @@
       "source_workbook": {
         "file": "60m_SWBC_recordings_1960-1989.xlsx",
         "sheet": "60m SWBC recordings 1960-89",
-        "worksheet_row": 389
+        "worksheet_row": 391
       },
       "source": {
         "station_label": "BRAZIL R. Cultural do Para",
@@ -25295,7 +25425,7 @@
       "source_workbook": {
         "file": "60m_SWBC_recordings_1960-1989.xlsx",
         "sheet": "60m SWBC recordings 1960-89",
-        "worksheet_row": 390
+        "worksheet_row": 392
       },
       "source": {
         "station_label": "TOGO Radio Togo, Lome",
@@ -25360,7 +25490,7 @@
       "source_workbook": {
         "file": "60m_SWBC_recordings_1960-1989.xlsx",
         "sheet": "60m SWBC recordings 1960-89",
-        "worksheet_row": 391
+        "worksheet_row": 393
       },
       "source": {
         "station_label": "TOGO Radio Togo (sign-off)",
@@ -25425,7 +25555,7 @@
       "source_workbook": {
         "file": "60m_SWBC_recordings_1960-1989.xlsx",
         "sheet": "60m SWBC recordings 1960-89",
-        "worksheet_row": 392
+        "worksheet_row": 394
       },
       "source": {
         "station_label": "TOGO Radio Togo (sign-on)",
@@ -25490,7 +25620,7 @@
       "source_workbook": {
         "file": "60m_SWBC_recordings_1960-1989.xlsx",
         "sheet": "60m SWBC recordings 1960-89",
-        "worksheet_row": 393
+        "worksheet_row": 395
       },
       "source": {
         "station_label": "TOGO R. Togo",
@@ -25555,7 +25685,7 @@
       "source_workbook": {
         "file": "60m_SWBC_recordings_1960-1989.xlsx",
         "sheet": "60m SWBC recordings 1960-89",
-        "worksheet_row": 394
+        "worksheet_row": 396
       },
       "source": {
         "station_label": "TOGO R. Lome",
@@ -25620,7 +25750,7 @@
       "source_workbook": {
         "file": "60m_SWBC_recordings_1960-1989.xlsx",
         "sheet": "60m SWBC recordings 1960-89",
-        "worksheet_row": 395
+        "worksheet_row": 397
       },
       "source": {
         "station_label": "ECUADOR Emisora Jesus del Gran Poder",
@@ -25685,7 +25815,7 @@
       "source_workbook": {
         "file": "60m_SWBC_recordings_1960-1989.xlsx",
         "sheet": "60m SWBC recordings 1960-89",
-        "worksheet_row": 396
+        "worksheet_row": 398
       },
       "source": {
         "station_label": "ECUADOR Emisora Jesus del Gran Poder",
@@ -25750,7 +25880,7 @@
       "source_workbook": {
         "file": "60m_SWBC_recordings_1960-1989.xlsx",
         "sheet": "60m SWBC recordings 1960-89",
-        "worksheet_row": 397
+        "worksheet_row": 399
       },
       "source": {
         "station_label": "TANZANIA R. Tanzania",
@@ -25815,7 +25945,7 @@
       "source_workbook": {
         "file": "60m_SWBC_recordings_1960-1989.xlsx",
         "sheet": "60m SWBC recordings 1960-89",
-        "worksheet_row": 398
+        "worksheet_row": 400
       },
       "source": {
         "station_label": "TANZANIA R. Tanzania",
@@ -25880,7 +26010,7 @@
       "source_workbook": {
         "file": "60m_SWBC_recordings_1960-1989.xlsx",
         "sheet": "60m SWBC recordings 1960-89",
-        "worksheet_row": 399
+        "worksheet_row": 401
       },
       "source": {
         "station_label": "ECUADOR Emisoras Jesus del Gran Poder, Quito",
@@ -25945,7 +26075,7 @@
       "source_workbook": {
         "file": "60m_SWBC_recordings_1960-1989.xlsx",
         "sheet": "60m SWBC recordings 1960-89",
-        "worksheet_row": 400
+        "worksheet_row": 402
       },
       "source": {
         "station_label": "ECUADOR R. Catolica Nacional",
@@ -26010,7 +26140,7 @@
       "source_workbook": {
         "file": "60m_SWBC_recordings_1960-1989.xlsx",
         "sheet": "60m SWBC recordings 1960-89",
-        "worksheet_row": 401
+        "worksheet_row": 403
       },
       "source": {
         "station_label": "COSTA RICA TIFC",
@@ -26075,7 +26205,7 @@
       "source_workbook": {
         "file": "60m_SWBC_recordings_1960-1989.xlsx",
         "sheet": "60m SWBC recordings 1960-89",
-        "worksheet_row": 402
+        "worksheet_row": 404
       },
       "source": {
         "station_label": "INDONESIA RRI Nabire",
@@ -26140,7 +26270,7 @@
       "source_workbook": {
         "file": "60m_SWBC_recordings_1960-1989.xlsx",
         "sheet": "60m SWBC recordings 1960-89",
-        "worksheet_row": 403
+        "worksheet_row": 405
       },
       "source": {
         "station_label": "ALBANIA R. Gjirokraster",
@@ -26205,7 +26335,7 @@
       "source_workbook": {
         "file": "60m_SWBC_recordings_1960-1989.xlsx",
         "sheet": "60m SWBC recordings 1960-89",
-        "worksheet_row": 404
+        "worksheet_row": 406
       },
       "source": {
         "station_label": "ALBANIA Radio Gjirokaster",
@@ -26271,7 +26401,7 @@
       "source_workbook": {
         "file": "60m_SWBC_recordings_1960-1989.xlsx",
         "sheet": "60m SWBC recordings 1960-89",
-        "worksheet_row": 405
+        "worksheet_row": 407
       },
       "source": {
         "station_label": "ECUADOR R. Nacional Progresso",
@@ -26336,7 +26466,7 @@
       "source_workbook": {
         "file": "60m_SWBC_recordings_1960-1989.xlsx",
         "sheet": "60m SWBC recordings 1960-89",
-        "worksheet_row": 406
+        "worksheet_row": 408
       },
       "source": {
         "station_label": "SOUTH YEMEN Yemen Radio, Aden",
@@ -26401,7 +26531,7 @@
       "source_workbook": {
         "file": "60m_SWBC_recordings_1960-1989.xlsx",
         "sheet": "60m SWBC recordings 1960-89",
-        "worksheet_row": 407
+        "worksheet_row": 409
       },
       "source": {
         "station_label": "ANGOLA Emissora Regional do Huambo",
@@ -26466,7 +26596,7 @@
       "source_workbook": {
         "file": "60m_SWBC_recordings_1960-1989.xlsx",
         "sheet": "60m SWBC recordings 1960-89",
-        "worksheet_row": 408
+        "worksheet_row": 410
       },
       "source": {
         "station_label": "SAUDI ARABIA BSKSA",
@@ -26531,7 +26661,7 @@
       "source_workbook": {
         "file": "60m_SWBC_recordings_1960-1989.xlsx",
         "sheet": "60m SWBC recordings 1960-89",
-        "worksheet_row": 409
+        "worksheet_row": 411
       },
       "source": {
         "station_label": "PERU R. Ondas del Sur Oriente",
@@ -26596,7 +26726,7 @@
       "source_workbook": {
         "file": "60m_SWBC_recordings_1960-1989.xlsx",
         "sheet": "60m SWBC recordings 1960-89",
-        "worksheet_row": 410
+        "worksheet_row": 412
       },
       "source": {
         "station_label": "COLOMBIA Radio Sutatenza",
@@ -26661,7 +26791,7 @@
       "source_workbook": {
         "file": "60m_SWBC_recordings_1960-1989.xlsx",
         "sheet": "60m SWBC recordings 1960-89",
-        "worksheet_row": 411
+        "worksheet_row": 413
       },
       "source": {
         "station_label": "PERU R. Mundo",

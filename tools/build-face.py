@@ -220,6 +220,7 @@ NOTES = {
     "49m": {"rec-49m-0042": ("Also posted as 49M-0041.", None), "rec-49m-0058": ("Also posted as 49M-0059.", None),
             "rec-49m-0168": ("Also posted as 49M-0169.", None), "rec-49m-0170": ("Also posted as 49M-0171.", None),
             "rec-49m-0220": ("Also posted as 49M-0221.", None),
+            "rec-49m-0294": ("Also posted as 49M-0293.", None), "rec-49m-0303": ("Also posted as 49M-0301, 49M-0302.", None),
             "rec-49m-0319": ("Placed at 6220 kHz, the frequency in the on-air ID; QSL gives 6230 kHz.",
                              "Placed at 6220 KC, the frequency in the on-air ID; QSL gives 6230 KC.")},
     "60m": {
@@ -247,6 +248,13 @@ NOTES = {
                        "Max Thomas, Indianapolis, Panasonic RF-2600. The archive description gives no date; the date comes only from the archive item's date field. The frequency is the recordist's label, 4810v; other archive entries list this station on 4910 or 4911, so treat the frequency with caution."),
         "rec-000253": ("Max Thomas, Indianapolis, Panasonic RF-2600. Description says \"January 29 0008 UTC\"; year comes only from the item date field. Duplicate upload: https://archive.org/details/radio-quito-4920-shortwave (one row only).",
                        "Max Thomas, Indianapolis, Panasonic RF-2600. The archive description says \"January 29 0008 UTC\"; the year comes only from the archive item's date field. The same recording is also posted at https://archive.org/details/radio-quito-4920-shortwave."),
+        # Listener wording for the recordings added December 2026; the workbook keeps the full working notes.
+        "rec-000183": ("Recorded by Gert Irmler, Schwabisch Gmund, Germany, Grundig Satellit 2000. Same recording mirrored in his own upload at https://archive.org/details/radio-douala-4.795-mhz-21-march-1983-0424-utc and at https://shortwavearchive.com/archive/radio-douala-cameroon-march-21-1983 (one row only).",
+                       "Recorded by Gert Irmler, Schwabisch Gmund, Germany, Grundig Satellit 2000. The same recording is also posted at https://archive.org/details/radio-douala-4.795-mhz-21-march-1983-0424-utc and https://shortwavearchive.com/archive/radio-douala-cameroon-march-21-1983."),
+        "rec-000411": ("SRAA item credited to contributor Tony King; the description gives Radio Nederland's Surinam service on 4850 kHz. The source does not name the transmitter. 4850 kHz was Radio SRS's frequency (rows 37, 38, 79, 153), so the owner maps it to SRS's transmitter at Paramaribo (inferred, December 2026).",
+                       "The archive description, crediting Tony King, gives Radio Nederland's Surinam service on 4850 KC. It does not name the transmitter. Radio SRS used 4850 KC, so the map shows its transmitter at Paramaribo; that is inferred."),
+        "rec-000412": ("License CC BY-ND 4.0 (play unaltered). The item description credits a Grupo DX del Uruguay DXpedition at Jaureguiberry, Uruguay; it also mentions 7240 kHz. Year from the item's title and date field.",
+                       "Licensed CC BY-ND 4.0 and played unaltered. The archive description credits a Grupo DX del Uruguay DXpedition at Jaureguiberry, Uruguay; it also mentions 7240 KC. The year comes from the archive item's title and date field."),
     }}
 import json
 changed = 0
@@ -259,7 +267,7 @@ for band, edits in NOTES.items():
         else: recs[rid]["notes"] = new
         changed += 1
     f.write_text(json.dumps(data, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
-assert changed == 26, changed   # the 25 reviewed notes plus the KC wording of rec-49m-0319
+assert changed == 31, changed   # the 25 reviewed notes, the KC wording of rec-49m-0319, and 5 recordings added December 2026
 
 # ---------- period borders 1969-1992 (C6, approved 2026-11-19; extended to 1992 on 2026-11-27) ----------
 # The grey release's borders file covers 1960-1992. The new face keeps only shapes in effect at some point in

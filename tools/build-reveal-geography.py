@@ -173,7 +173,7 @@ OVERRIDES = {
     # Recordings after German reunification (1990-10-03): "Germany" is the country as labeled, not an inference.
     "49M-0275": {"kind": "country", "gw": 260, "basis": "country as labeled in source"},
     "49M-0076": {"kind": "country", "gw": 260, "basis": "country as labeled in source"},
-    "49M-0293": {"kind": "country", "gw": 91, "basis": "owner identified site",
+    "49M-0294": {"kind": "country", "gw": 91, "basis": "owner identified site",
                  "note": "Contra station targeting Nicaragua; transmitter in Honduras per the owner."},
 }
 # Rows where the labeled country may not be the transmitter country (relay use in the period).
@@ -183,7 +183,7 @@ RELAY_CHECK = {
     "49M-0027": "Radio Canada International: Sackville, Canada, or a European relay.",
     "49M-0248": "Radio Netherlands: Dutch transmitters or the Bonaire/Madagascar relays.",
     "49M-0250": "Radio Netherlands: Dutch transmitters or the Bonaire/Madagascar relays.",
-    "49M-0293": "Source notes the transmitter 'may have been in Honduras'; no highlight until confirmed.",
+    "49M-0294": "Source notes the transmitter 'may have been in Honduras'; no highlight until confirmed.",
 }
 
 # Owner decisions on flagged rows (October 20, 2026). An approved row keeps its mapping,
@@ -198,12 +198,14 @@ APPROVED = {
     "49M-0042": {"decision": "Owner: BBC Antigua relay.", "transmitterSite": "Antigua (BBC Caribbean relay)"},
     "49M-0248": {"decision": "Owner: Radio Netherlands Bonaire relay.", "transmitterSite": "Bonaire relay"},
     "49M-0250": {"decision": "Owner: Radio Netherlands Bonaire relay.", "transmitterSite": "Bonaire relay"},
-    "49M-0293": {"decision": "Owner: transmitter in Honduras.", "transmitterSite": "Honduras"},
+    "49M-0294": {"decision": "Owner: transmitter in Honduras.", "transmitterSite": "Honduras"},
     "49M-0072": {"decision": "Owner: Moscow or the whole USSR; the site is not confirmed, so the whole USSR is shown.",
                  "transmitterSite": "possibly the Moscow area (not confirmed)"},
     10: {"decision": "Owner: list timing as unknown, 1970s; show independent Angola; credit Dan Robinson as recordist.",
          "dateLabel": "1970s, timing unknown", "dateUsed": "1978-07-01", "dateBasis": "owner decision (post-independence Angola)",
          "recordist": "Dan Robinson"},
+    411: {"decision": "Owner: Radio Nederland's Surinam service carried on Radio SRS's 4850 kHz transmitter at Paramaribo; inferred from the frequency, not stated by the source.",
+          "transmitterSite": "Paramaribo (Radio SRS transmitter, inferred)"},
 }
 
 

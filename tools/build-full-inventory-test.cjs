@@ -24,7 +24,7 @@ const recordings=source.records.map(r=>{
     testEligible:reasons.length===0,reviewReasons:reasons
   };
 }).sort((a,b)=>a.inventoryId-b.inventoryId);
-if(recordings.length!==410||new Set(recordings.map(r=>r.id)).size!==410)throw Error('Invalid inventory coverage');
+if(recordings.length!==412||new Set(recordings.map(r=>r.id)).size!==412)throw Error('Invalid inventory coverage');
 const active=recordings.filter(r=>r.testEligible),review=recordings.filter(r=>!r.testEligible);
 const counts={
   total:recordings.length,tunable:active.length,review:review.length,
