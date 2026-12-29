@@ -1,0 +1,32 @@
+<!-- title: Band catalogs
+     summary: The per-band JSON catalogs and frequency grouping.
+     categories: Components, Data -->
+<p class="lead">Each band has one <b>catalog</b>, a JSON file holding the band’s label, dial limits, default frequency, counts and an array of recordings.<sup class="ref"><a href="#ref-1">[1]</a></sup></p>
+{{TOC}}
+<h2 id="record">Record format</h2>
+<pre><code>{
+  "id": "rec-49m-0000",
+  "inventoryId": "49M-0000",
+  "sortKey": 0,
+  "frequencyHz": 6000000,
+  "frequencyLabel": "6000",
+  "station": "(as identified on the recording)",
+  "country": "(country)",
+  "date": "1980-01-01",
+  "time": "0000 UTC",
+  "notes": null,
+  "sourceUrl": "https://archive.org/details/…",
+  "audioUrl": "https://archive.org/download/…/….mp3"
+}</code></pre>
+<p>The values above are illustrative. Dates may be exact or approximate (for example <code>"1970 (circa)"</code>), and times may be <code>"unknown"</code>. Station labels are kept as the source gives them rather than guessed.</p>
+<h2 id="grouping">Frequency grouping</h2>
+<p><code>catalog.js</code> groups records by <code>frequencyHz</code>, skipping any marked not test-eligible, and sorts each group by <code>sortKey</code> or <code>inventoryId</code>. That fixed order is what the clip selectors step through on shared frequencies.<sup class="ref"><a href="#ref-2">[2]</a></sup></p>
+<p>Each group gets a capture radius of at most 1000 Hz, narrowed to 40% of the gap to the nearest neighbor, and a retain radius slightly wider but always less than half the gap. Lookups use binary search over the sorted groups.<sup class="ref"><a href="#ref-2">[2]</a></sup></p>
+<h2 id="sources">Building catalogs</h2>
+<p>Catalogs are built from research workbooks in <code>data/bands/</code> by <a class="ext" href="https://github.com/historicshortwave/historic-shortwave/blob/main/tools/build-band-catalog.py" target="_blank" rel="noopener"><code>tools/build-band-catalog.py</code></a> and filtered for release by <code>tools/build-release.py</code>. Review notes for each band are kept in <a class="ext" href="https://github.com/historicshortwave/historic-shortwave/blob/main/data/bands/band-catalog-review.md" target="_blank" rel="noopener"><code>data/bands/band-catalog-review.md</code></a>.<sup class="ref"><a href="#ref-3">[3]</a></sup></p>
+<h2 id="references">References</h2>
+<ol class="refs">
+  <li id="ref-1"><a class="ext" href="https://github.com/historicshortwave/historic-shortwave/blob/main/release/heritage-hr64-face/band-60m.json" target="_blank" rel="noopener">band-60m.json</a>. Example catalog.</li>
+  <li id="ref-2"><a class="ext" href="https://github.com/historicshortwave/historic-shortwave/blob/main/release/heritage-hr64-face/catalog.js" target="_blank" rel="noopener">catalog.js</a>. Grouping and window logic.</li>
+  <li id="ref-3"><a class="ext" href="https://github.com/historicshortwave/historic-shortwave/blob/main/tools/build-band-catalog.py" target="_blank" rel="noopener">tools/build-band-catalog.py</a>. Catalog builder.</li>
+</ol>

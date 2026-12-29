@@ -1,0 +1,16 @@
+<!-- title: Band plan
+     summary: The three tunable ranges, their limits and defaults.
+     categories: Collection, Receiver -->
+<p class="lead">The <b>band plan</b> defines the three ranges the BAND switch can select, in order from low to high frequency. Each is defined in <code>app.js</code> with a minimum, maximum and default frequency and a single “full” catalog.<sup class="ref"><a href="#ref-1">[1]</a></sup> KC means kilocycles, the period-appropriate name for kilohertz.<sup class="ref"><a href="#ref-2">[2]</a></sup></p>
+<div class="tablewrap"><table class="wikitable">
+  <tr><th>Band</th><th>Label</th><th>Minimum</th><th>Maximum</th><th>Default</th><th>Catalog</th></tr>
+  <tr><td><code>90m</code></td><td>90 METER ARCHIVE BAND</td><td>{{90M_MIN}} KC</td><td>{{90M_MAX}} KC</td><td>{{90M_DEF}} KC</td><td><code>band-90m.json</code></td></tr>
+  <tr><td><code>60m</code></td><td>60 METER ARCHIVE BAND</td><td>{{60M_MIN}} KC</td><td>{{60M_MAX}} KC</td><td>{{60M_DEF}} KC</td><td><code>band-60m.json</code></td></tr>
+  <tr><td><code>49m</code></td><td>49 METER ARCHIVE BAND</td><td>{{49M_MIN}} KC</td><td>{{49M_MAX}} KC</td><td>{{49M_DEF}} KC</td><td><code>band-49m.json</code></td></tr>
+</table></div>
+<p>The 90 and 60 meter ranges are tropical bands used chiefly by domestic broadcasters in equatorial regions; 49 meters is an international broadcast band. Each band remembers where it was last tuned.<sup class="ref"><a href="#ref-2">[2]</a></sup></p>
+<h2 id="references">References</h2>
+<ol class="refs">
+  <li id="ref-1"><a class="ext" href="https://github.com/historicshortwave/historic-shortwave/blob/main/release/heritage-hr64-face/app.js" target="_blank" rel="noopener">app.js</a>. BANDS definition.</li>
+  <li id="ref-2"><a class="ext" href="https://github.com/historicshortwave/historic-shortwave/blob/main/tools/face-overlay/field-notes.html" target="_blank" rel="noopener">Field Notes / How to Listen</a>. Band switch description.</li>
+</ol>

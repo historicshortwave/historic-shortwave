@@ -19,6 +19,7 @@ The site is a static web page with no server code. It sets no cookies, stores no
 | `tools/face-overlay/`, `tools/release-overlay/` | Page, style and texture files that the build scripts layer onto the release. |
 | `data/` | Catalogs, rights records and metadata that the builds read. |
 | `docs/` | Images for this README. |
+| `tools/docs-overlay/`, `tools/build-docs.py` | Source and generator for the project documentation pages published at `/docs/` on the site. |
 
 ## Running the site locally
 

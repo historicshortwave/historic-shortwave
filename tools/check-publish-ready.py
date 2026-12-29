@@ -51,7 +51,9 @@ EMAIL = re.compile(rb"[A-Za-z0-9._%+-]+@[A-Za-z0-9-]+(?:\.[A-Za-z0-9-]+)*\.[A-Za
 # Allowlist (2026-11-16, approved by Bill): the project's public contact address may appear, but only in
 # index.html (the About section). Any other address, or this one in any other file, still fails.
 ALLOWED_EMAILS = {b"historicshortwave@gmail.com": {"index.html"}}
-IMAGE_FILES = {"textures/cabinet.png": b"\x89PNG", "textures/panel.png": b"\x89PNG", "textures/desk.jpg": b"\xff\xd8\xff\xe0"}
+IMAGE_FILES = {"textures/cabinet.png": b"\x89PNG", "textures/panel.png": b"\x89PNG", "textures/desk.jpg": b"\xff\xd8\xff\xe0",
+               # Project documentation (2026-12-08): the receiver-face picture used on the docs pages, a real JPEG.
+               "docs/receiver-face.jpg": b"\xff\xd8\xff\xe0"}
 for f in sorted(APP.rglob("*")):
     if not f.is_file(): continue
     rel = str(f.relative_to(APP))

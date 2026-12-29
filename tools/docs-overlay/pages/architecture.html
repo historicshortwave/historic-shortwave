@@ -1,0 +1,59 @@
+<!-- title: Architecture
+     summary: How the static site, build pipeline and audio streaming fit together.
+     categories: Architecture, Build system -->
+<p class="hatnote">For individual modules, see <a href="components.html">System components</a>.</p>
+<p class="lead">The <b>architecture</b> of Historic Shortwave has two halves: a <b>build-time pipeline</b> that turns a development receiver, overlay files and a rights list into a publishable folder, and a <b>run-time page</b> that loads only static first-party files and streams audio from the Internet Archive.<sup class="ref"><a href="#ref-1">[1]</a></sup></p>
+{{TOC}}
+<h2 id="pipeline">Build pipeline</h2>
+<p>Two Python scripts, run in order, generate the two release folders. Both use only the Python standard library.<sup class="ref"><a href="#ref-1">[1]</a></sup></p>
+<div class="flow" role="img" aria-label="Build pipeline: development receiver and rights list feed build-release.py, producing the grey release; build-face.py layers the face overlay to produce the published face release, which is uploaded to Cloudflare.">
+  <div class="node"><b>Development receiver</b><code>app/heritage-h60/</code><br>+ <code>data/release/</code> rights list</div>
+  <div class="arr">→</div>
+  <div class="node"><b>build-release.py</b>Filters to cleared Archive.org recordings; adds <code>release-overlay/</code></div>
+  <div class="arr">→</div>
+  <div class="node"><b>Grey release</b><code>release/heritage-hr64/</code></div>
+  <div class="arr">→</div>
+  <div class="node"><b>build-face.py</b>Layers <code>face-overlay/</code>: 3D face, pages, textures</div>
+  <div class="arr">→</div>
+  <div class="node"><b>Published release</b><code>release/heritage-hr64-face/</code> → Cloudflare</div>
+</div>
+<h3>Stage 1: grey release</h3>
+<p><a class="ext" href="https://github.com/historicshortwave/historic-shortwave/blob/main/tools/build-release.py" target="_blank" rel="noopener"><code>tools/build-release.py</code></a> reads the development receiver in <code>app/heritage-h60/</code> and writes <code>release/heritage-hr64/</code>. It keeps only recordings cleared in <code>data/release/recording-rights-2026-10-20.csv</code> and hosted on Archive.org: Dave J. Valko’s recordings (by permission) plus items carrying a license on the item page. It removes the 60 m twenty-record baseline and test-catalog switch, drops review-only entries (holds, compilations, second copies and out-of-era items), limits playback and the security policy to archive.org, and removes credits and map entries for recordings not released.<sup class="ref"><a href="#ref-2">[2]</a></sup></p>
+<h3>Stage 2: face release</h3>
+<p><a class="ext" href="https://github.com/historicshortwave/historic-shortwave/blob/main/tools/build-face.py" target="_blank" rel="noopener"><code>tools/build-face.py</code></a> reads the grey release and <code>tools/face-overlay/</code> and writes <code>release/heritage-hr64-face/</code>, the published site. It keeps the same recordings, catalogs, credits, maps, seasonal noise, security headers and receiver logic, and adds the new page shell and 3D face. Its edits to <code>app.js</code> are exact, single-match substitutions that hand drawing and MAIN TUNING’s pointer feel to <code>face.js</code> and change visible kHz labels to KC; the script asserts each pattern matches exactly once.<sup class="ref"><a href="#ref-3">[3]</a></sup></p>
+<h3>Reproducibility</h3>
+<p>After a rebuild, <code>git status</code> should show no changes under <code>release/</code> unless a source file changed. The CI workflow enforces this on every push and pull request. See <a href="testing.html">Testing and CI</a>.<sup class="ref"><a href="#ref-1">[1]</a></sup></p>
+<h2 id="runtime">Run-time architecture</h2>
+<div class="layers">
+  <div><b>Presentation</b><span><code>index.html</code>, <code>face.css</code>, <code>site.css</code>, textures, self-hosted fonts; <code>face.js</code> draws the 3D face and <code>toggle-drawing.js</code> the power switch.</span></div>
+  <div><b>Receiver logic</b><span><code>app.js</code> owns tuning state, band selection, the catalog, archive playback, seasonal static, status words and screen-reader values.<sup class="ref"><a href="#ref-6">[6]</a></sup></span></div>
+  <div><b>Data</b><span><code>band-90m.json</code>, <code>band-60m.json</code>, <code>band-49m.json</code>, <code>credits.json</code>, <code>geo/*.json</code>, <code>audio/seasonal/</code>.</span></div>
+  <div><b>Helpers</b><span><code>catalog.js</code> (frequency groups and capture windows), <code>seasonal-noise.js</code>, <code>reveal-map.js</code> with vendored <code>d3-geo</code> and <code>d3-array</code>.</span></div>
+  <div><b>External</b><span>Recording audio streamed from <code>archive.org</code> and <code>*.archive.org</code> only.</span></div>
+</div>
+<h3>Load order and coupling</h3>
+<p><code>face.js</code> loads before <code>app.js</code>. It reads the real receiver state from <code>app.js</code> (state, tune, bounds, BANDS, ACTIVE_BANDS) and hands every change back; <code>app.js</code> checks for <code>window.HSFace</code> and, if present, leaves MAIN TUNING’s pointer handling and drawing to the face.<sup class="ref"><a href="#ref-6">[6]</a></sup></p>
+<h3>Lazy loading</h3>
+<p>The reveal map runs nothing and downloads nothing until the first reveal. It then loads <code>d3-geo</code> and the three geography files, and the page keeps working if any of it fails. No map tiles or third-party requests are used.<sup class="ref"><a href="#ref-5">[5]</a></sup></p>
+<h2 id="hosting">Hosting and headers</h2>
+<p>The published folder is uploaded as a whole to Cloudflare by the project owner. A <code>_headers</code> file, generated from <a class="ext" href="https://github.com/historicshortwave/historic-shortwave/blob/main/tools/release-overlay/_headers.template" target="_blank" rel="noopener">a template</a>, sets the Content Security Policy, HSTS, frame and referrer policies, and cache rules: catalogs and the page are <code>no-cache</code>, while <code>/vendor/*</code> and <code>/audio/*</code> cache for one day.<sup class="ref"><a href="#ref-4">[4]</a></sup> See <a href="security.html">Security and privacy</a>.</p>
+<h2 id="layout">Repository layout</h2>
+<div class="tablewrap"><table class="wikitable">
+  <tr><th>Path</th><th>Contents</th></tr>
+  <tr><td><a class="ext" href="https://github.com/historicshortwave/historic-shortwave/tree/main/release/heritage-hr64-face" target="_blank" rel="noopener"><code>release/heritage-hr64-face/</code></a></td><td>The site as published. Generated by <code>tools/build-face.py</code>; not edited by hand.</td></tr>
+  <tr><td><a class="ext" href="https://github.com/historicshortwave/historic-shortwave/tree/main/release/heritage-hr64" target="_blank" rel="noopener"><code>release/heritage-hr64/</code></a></td><td>The earlier grey-panel release that the face build starts from. Generated by <code>tools/build-release.py</code>.</td></tr>
+  <tr><td><a class="ext" href="https://github.com/historicshortwave/historic-shortwave/tree/main/app/heritage-h60" target="_blank" rel="noopener"><code>app/heritage-h60/</code></a></td><td>The development receiver that the release builds are made from.</td></tr>
+  <tr><td><a class="ext" href="https://github.com/historicshortwave/historic-shortwave/tree/main/tools" target="_blank" rel="noopener"><code>tools/</code></a></td><td>Build scripts, data tools and tests.</td></tr>
+  <tr><td><a class="ext" href="https://github.com/historicshortwave/historic-shortwave/tree/main/tools/face-overlay" target="_blank" rel="noopener"><code>tools/face-overlay/</code></a>, <a class="ext" href="https://github.com/historicshortwave/historic-shortwave/tree/main/tools/release-overlay" target="_blank" rel="noopener"><code>tools/release-overlay/</code></a></td><td>Page, style and texture files layered onto the release.</td></tr>
+  <tr><td><a class="ext" href="https://github.com/historicshortwave/historic-shortwave/tree/main/data" target="_blank" rel="noopener"><code>data/</code></a></td><td>Catalogs, rights records and metadata that the builds read.</td></tr>
+  <tr><td><a class="ext" href="https://github.com/historicshortwave/historic-shortwave/tree/main/docs" target="_blank" rel="noopener"><code>docs/</code></a></td><td>Images for the README.</td></tr>
+</table></div>
+<h2 id="references">References</h2>
+<ol class="refs">
+  <li id="ref-1"><a class="ext" href="https://github.com/historicshortwave/historic-shortwave/blob/main/README.md" target="_blank" rel="noopener">README.md</a>. Repository layout and build order.</li>
+  <li id="ref-2"><a class="ext" href="https://github.com/historicshortwave/historic-shortwave/blob/main/tools/build-release.py" target="_blank" rel="noopener">tools/build-release.py</a>. Grey release build script.</li>
+  <li id="ref-3"><a class="ext" href="https://github.com/historicshortwave/historic-shortwave/blob/main/tools/build-face.py" target="_blank" rel="noopener">tools/build-face.py</a>. Face release build script.</li>
+  <li id="ref-4"><a class="ext" href="https://github.com/historicshortwave/historic-shortwave/blob/main/tools/release-overlay/_headers.template" target="_blank" rel="noopener">tools/release-overlay/_headers.template</a>. Security header template.</li>
+  <li id="ref-5"><a class="ext" href="https://github.com/historicshortwave/historic-shortwave/blob/main/release/heritage-hr64-face/reveal-map.js" target="_blank" rel="noopener">reveal-map.js</a>. Lazy-loading map module.</li>
+  <li id="ref-6"><a class="ext" href="https://github.com/historicshortwave/historic-shortwave/blob/main/release/heritage-hr64-face/face.js" target="_blank" rel="noopener">face.js</a>. Face drawing module header.</li>
+</ol>

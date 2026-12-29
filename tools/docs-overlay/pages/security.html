@@ -1,0 +1,32 @@
+<!-- title: Security and privacy
+     summary: Threat surface, response headers and vulnerability reporting.
+     categories: Operations, Security -->
+<p class="lead">Historic Shortwave is a static website with no accounts, no server code and no forms, and it collects no information from visitors. The page plays recordings only from archive.org, under a Content Security Policy that blocks other sources.<sup class="ref"><a href="#ref-1">[1]</a></sup></p>
+{{TOC}}
+<h2 id="headers">Response headers</h2>
+<div class="tablewrap"><table class="wikitable">
+  <tr><th>Header</th><th>Value (summary)</th></tr>
+  <tr><td>Content-Security-Policy</td><td><code>default-src 'none'</code>; scripts, styles, fonts, images and connections from <code>'self'</code> only; <code>media-src https://archive.org https://*.archive.org</code>; no base URI, forms, objects or framing.</td></tr>
+  <tr><td>Strict-Transport-Security</td><td><code>max-age=604800</code> (one week)</td></tr>
+  <tr><td>X-Frame-Options</td><td><code>DENY</code></td></tr>
+  <tr><td>X-Content-Type-Options</td><td><code>nosniff</code></td></tr>
+  <tr><td>Referrer-Policy</td><td><code>strict-origin-when-cross-origin</code></td></tr>
+  <tr><td>Permissions-Policy</td><td>Camera, microphone, geolocation, payment, USB, serial, Bluetooth, MIDI, motion sensors, display capture and topics disabled</td></tr>
+  <tr><td>Cross-Origin-Opener-Policy</td><td><code>same-origin</code></td></tr>
+  <tr><td>Cross-Origin-Resource-Policy</td><td><code>same-origin</code></td></tr>
+</table></div>
+<p><sup class="ref"><a href="#ref-3">[3]</a></sup> The header file is generated from <a class="ext" href="https://github.com/historicshortwave/historic-shortwave/blob/main/tools/release-overlay/_headers.template" target="_blank" rel="noopener">a template</a> and checked by <code>tools/test-security.py</code> and the pre-publish check.<sup class="ref"><a href="#ref-2">[2]</a></sup></p>
+<h2 id="code">Code practices</h2>
+<ul>
+  <li>No third-party scripts; d3 modules are vendored and fonts self-hosted.</li>
+  <li>First-party drawing scripts build SVG element by element instead of writing HTML from strings.</li>
+  <li>CI runs with read-only permissions and SHA-pinned actions.</li>
+</ul>
+<h2 id="reporting">Reporting a problem</h2>
+<p>Report security problems privately, not in a public issue: email the address in the repository’s <a class="ext" href="https://github.com/historicshortwave/historic-shortwave/blob/main/SECURITY.md" target="_blank" rel="noopener">SECURITY.md</a> with “Security” in the subject, or use <b>Report a vulnerability</b> on the repository’s <a class="ext" href="https://github.com/historicshortwave/historic-shortwave/security" target="_blank" rel="noopener">Security tab</a> if shown. In scope are the published site and the repository code; the recordings and their hosts are out of scope.<sup class="ref"><a href="#ref-1">[1]</a></sup></p>
+<h2 id="references">References</h2>
+<ol class="refs">
+  <li id="ref-1"><a class="ext" href="https://github.com/historicshortwave/historic-shortwave/blob/main/SECURITY.md" target="_blank" rel="noopener">SECURITY.md</a>. Security policy.</li>
+  <li id="ref-2"><a class="ext" href="https://github.com/historicshortwave/historic-shortwave/blob/main/tools/release-overlay/_headers.template" target="_blank" rel="noopener">_headers.template</a>. Header template.</li>
+  <li id="ref-3"><a class="ext" href="https://github.com/historicshortwave/historic-shortwave/blob/main/release/heritage-hr64-face/_headers" target="_blank" rel="noopener">release/heritage-hr64-face/_headers</a>. Published headers.</li>
+</ol>

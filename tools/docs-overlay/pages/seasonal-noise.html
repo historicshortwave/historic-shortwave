@@ -1,0 +1,24 @@
+<!-- title: Seasonal noise
+     summary: Recorded static beds and crashes that follow the calendar.
+     categories: Components, Audio -->
+<p class="lead"><b>Seasonal noise</b> is the background static heard between and before recordings. It uses recorded 75-second beds and randomly timed recorded crashes chosen by the current date in Eastern time (New York). These are seasonal impressions, not live weather or measured RF conditions.<sup class="ref"><a href="#ref-2">[2]</a></sup></p>
+{{TOC}}
+<h2 id="profiles">Seasonal profiles</h2>
+<div class="tablewrap"><table class="wikitable">
+  <tr><th>Season</th><th>Months</th><th>Level</th><th class="n">Crashes per minute</th><th>Bed</th></tr>
+  <tr><td>Winter</td><td>December–February</td><td>baseline (0 dB)</td><td class="n">1</td><td>winter</td></tr>
+  <tr><td>Spring</td><td>March–May</td><td>+1 dB</td><td class="n">10</td><td>autumn (temporary)</td></tr>
+  <tr><td>Summer</td><td>June–August</td><td>+2 dB</td><td class="n">20</td><td>summer</td></tr>
+  <tr><td>Autumn</td><td>September–November</td><td>+1 dB</td><td class="n">10</td><td>autumn</td></tr>
+</table></div>
+<p><sup class="ref"><a href="#ref-1">[1]</a></sup> Spring uses autumn’s bed and crash profile until a suitable spring recording is found. The winter bed has mains-harmonic buzz reduction.<sup class="ref"><a href="#ref-2">[2]</a></sup></p>
+<h2 id="format">Format and mixing</h2>
+<p>Beds are mono MP3 at 16 kHz, decoded into a gapless buffer loop.<sup class="ref"><a href="#ref-1">[1]</a></sup> <code>seasonal-noise.js</code> sets output to zero when power or static is off; otherwise it mixes at a “between recordings” level, a lower level while a recording loads or buffers, and nothing during playback, scaled by AF GAIN and the season’s decibel offset.<sup class="ref"><a href="#ref-3">[3]</a></sup></p>
+<h2 id="credit">Credit</h2>
+<p>Noise-only tails were cut from uploads by J. Christie (Internet Archive uploader zardoz12) of the NA5B WebSDR, Washington, DC, marked Public Domain Mark 1.0. They contain no broadcast program audio.<sup class="ref"><a href="#ref-1">[1]</a></sup> Unlike the recordings, these files are bundled with the site.</p>
+<h2 id="references">References</h2>
+<ol class="refs">
+  <li id="ref-1"><a class="ext" href="https://github.com/historicshortwave/historic-shortwave/blob/main/release/heritage-hr64-face/audio/seasonal/manifest.json" target="_blank" rel="noopener">audio/seasonal/manifest.json</a>. Noise manifest.</li>
+  <li id="ref-2"><a class="ext" href="https://github.com/historicshortwave/historic-shortwave/blob/main/tools/face-overlay/field-notes.html" target="_blank" rel="noopener">Field Notes / How to Listen</a>. Static description.</li>
+  <li id="ref-3"><a class="ext" href="https://github.com/historicshortwave/historic-shortwave/blob/main/release/heritage-hr64-face/seasonal-noise.js" target="_blank" rel="noopener">seasonal-noise.js</a>. Mix logic.</li>
+</ol>
