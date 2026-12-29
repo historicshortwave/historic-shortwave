@@ -1,8 +1,8 @@
 {
   "schema_version": "1.1",
-  "generated_at_utc": "2026-11-28T01:10:18.042820+00:00",
+  "generated_at_utc": "2026-12-29T02:32:54.399126+00:00",
   "workbook_file": "60m_SWBC_recordings_1960-1989.xlsx",
-  "workbook_sha256": "c449a0c757614d629012c59d669bb59d96cf2ac02a8d5e299d0cacf966201880",
+  "workbook_sha256": "ec58488ed816c81be286e66913ea2cc6b9a9e71d9a986d62d062c415802e6563",
   "recording_year_scope": {
     "from": 1960,
     "to": 1992,
@@ -33,11 +33,11 @@
     "qualified_naswa_entities_including_exceptions": 80,
     "qualified_core_band_naswa_entities": 78,
     "nominal_naswa_entities": 84,
-    "qualified_inventory_records": 391,
+    "qualified_inventory_records": 393,
     "held_inventory_records": 19,
-    "total_inventory_records": 410
+    "total_inventory_records": 412
   },
-  "qualified_core_band_records": 378,
+  "qualified_core_band_records": 380,
   "qualified_band_edge_records": 13,
   "standard_launch_approved_records": 0,
   "provisional_overlay_publication_approved_records": 0,

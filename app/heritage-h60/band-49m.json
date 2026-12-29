@@ -9496,11 +9496,13 @@
    "confidence": "High - frequency, date, UTC stated",
    "scope": "edge",
    "evidence": "CLANDESTINE station - flagged per brief",
-   "notes": "Also posted as 49M-0294.",
+   "notes": "Same recording as 49M-0294, which is kept.",
    "mapKey": null,
    "publicationReview": "pending",
-   "reviewReasons": [],
-   "testEligible": true
+   "reviewReasons": [
+    "mirror_duplicate"
+   ],
+   "testEligible": false
   },
   {
    "id": "rec-49m-0294",
@@ -9528,13 +9530,11 @@
    "confidence": "High - frequency, date, UTC stated",
    "scope": "edge",
    "evidence": "CLANDESTINE station - flagged per brief",
-   "notes": "Same recording as 49M-0293, which is kept.",
+   "notes": "Also posted as 49M-0293.",
    "mapKey": null,
    "publicationReview": "pending",
-   "reviewReasons": [
-    "mirror_duplicate"
-   ],
-   "testEligible": false
+   "reviewReasons": [],
+   "testEligible": true
   },
   {
    "id": "rec-49m-0295",
@@ -9754,11 +9754,13 @@
    "confidence": "High - frequency and month stated",
    "scope": "edge",
    "evidence": "mp3 copy",
-   "notes": "Also posted as 49M-0303, 49M-0302.",
+   "notes": "Same recording as 49M-0303, which is kept.",
    "mapKey": null,
    "publicationReview": "pending",
-   "reviewReasons": [],
-   "testEligible": true
+   "reviewReasons": [
+    "mirror_duplicate"
+   ],
+   "testEligible": false
   },
   {
    "id": "rec-49m-0302",
@@ -9786,7 +9788,7 @@
    "confidence": "High - frequency and month stated",
    "scope": "edge",
    "evidence": "wav copy",
-   "notes": "Same recording as 49M-0301, which is kept.",
+   "notes": "Same recording as 49M-0303, which is kept.",
    "mapKey": null,
    "publicationReview": "pending",
    "reviewReasons": [
@@ -9820,13 +9822,11 @@
    "confidence": "High - frequency and month stated",
    "scope": "edge",
    "evidence": null,
-   "notes": "Same recording as 49M-0301, which is kept.",
+   "notes": "Also posted as 49M-0301, 49M-0302.",
    "mapKey": null,
    "publicationReview": "pending",
-   "reviewReasons": [
-    "mirror_duplicate"
-   ],
-   "testEligible": false
+   "reviewReasons": [],
+   "testEligible": true
   },
   {
    "id": "rec-49m-0304",

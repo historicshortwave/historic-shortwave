@@ -58,8 +58,8 @@ for (const [band, file] of catalogs) {
   }
 }
 // 709 before the 2026-11-27 era extension to 1992.
-assert.equal(tunable, 833, 'all 833 tunable recordings');
-assert.equal(Object.keys(sidecar.entries).length, 833);
+assert.equal(tunable, 835, 'all 835 tunable recordings');
+assert.equal(Object.keys(sidecar.entries).length, 835);
 
 // Spot checks of period decisions.
 const find = (band, inv) => Object.values(sidecar.entries).find(e => e.band === band && e.inventoryId === inv);
@@ -82,10 +82,10 @@ const cab = find('60m', 10);
 assert.equal(cab.dateLabel, '1970s, timing unknown'); assert.equal(cab.recordist, 'Dan Robinson');
 assert.equal(cab.eraLabel, 'Angola'); assert(cab.highlight.ids[0].startsWith('cs:540:1975-11-11'), 'independent Angola');
 for (const inv of ['49M-0108', '49M-0158', '49M-0220', '49M-0338']) assert(find('49m', inv).decision && !find('49m', inv).review.length, `${inv} decided`);
-assert.equal(sidecar.needsReview, 0); assert.equal(sidecar.decided, 12);
+assert.equal(sidecar.needsReview, 0); assert.equal(sidecar.decided, 13);
 assert.equal(find('49m', '49M-0042').eraLabel, 'Antigua (Antigua and Barbuda)'); assert(find('49m', '49M-0042').marker);
 for (const inv of ['49M-0248', '49M-0250']) assert(/^Bonaire/.test(find('49m', inv).eraLabel) && find('49m', inv).marker);
-assert.equal(find('49m', '49M-0293').eraLabel, 'Honduras');
+assert.equal(find('49m', '49M-0294').eraLabel, 'Honduras');
 assert.equal(find('49m', '49M-0024').transmitterSite, 'Sackville, New Brunswick, Canada');
 assert.equal(find('49m', '49M-0072').kind, 'union'); assert.equal(find('49m', '49M-0072').confidence, 'low');
 

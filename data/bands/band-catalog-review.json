@@ -114,17 +114,17 @@
     "frequencyHz": 6145000
    },
    {
-    "kept": "49M-0293",
+    "kept": "49M-0294",
     "held": [
-     "49M-0294"
+     "49M-0293"
     ],
-    "station": "Radio Liberacion (Sistema Radial de la Resistencia Nicaraguense)",
+    "station": "Radio Liberacion (SRRN)",
     "frequencyHz": 5929300
    },
    {
-    "kept": "49M-0301",
+    "kept": "49M-0303",
     "held": [
-     "49M-0303",
+     "49M-0301",
      "49M-0302"
     ],
     "station": "Radio Difusora Nacional de Nicaragua",
