@@ -2,6 +2,8 @@
 
 > **Update, November 27, 2026.** The era was extended from 1960–1989 to 1960–1992, and Dave J. Valko recordings were added (29 on 90 m, 4 band-edge rows on 49 m). The counts below are the October 20 figures. After the update: 90 m has 170 rows read, 154 tunable; 49 m has 354 rows read, 295 tunable; 46 49 m rows are outside 1960–1992 (20 before 1960, 26 after 1992); 60 m has 410 entries, 384 tunable.
 
+> **Update, December 28, 2026.** Two 60 m rows were added (411 Radio Nederland's Surinam service, 412 Radio Garoua), so 60 m has 412 entries, 386 tunable. On 49 m, 49M-0294 and 49M-0303 are now kept as the licensed copies, with 49M-0293, 49M-0301 and 49M-0302 held as second copies; the 49 m totals are unchanged at 354 rows read, 295 tunable.
+
 Built October 20, 2026 by `tools/build-band-catalog.py` from the core and band-edge sheets of the two candidate workbooks in `data/bands/`. These lists are staged in `data/bands/` and are not yet connected to the receiver. `tools/test-band-catalogs.cjs` passes, and the existing 60 m and seasonal-noise tests still pass unchanged.
 
 ## Totals
@@ -43,8 +45,8 @@ Where the spreadsheet says two rows are the same recording, one copy is kept: a 
 | 49 m | 49M-0168 | 49M-0169 | HCJB DX Partyline, 6095 kHz |
 | 49 m | 49M-0170 | 49M-0171 | HCJB 45th anniversary, 6095 kHz |
 | 49 m | 49M-0220 | 49M-0221 | Voice of Biafra, 6145 kHz |
-| 49 m | 49M-0293 | 49M-0294 | Radio Liberación (SRRN), 5929.3 kHz |
-| 49 m | 49M-0301 | 49M-0302, 49M-0303 | Radio Difusora Nacional de Nicaragua, 5945 kHz |
+| 49 m | 49M-0294 | 49M-0293 | Radio Liberación (SRRN), 5929.3 kHz. The licensed Shortwave Radio Audio Archive copy is kept (December 2026). |
+| 49 m | 49M-0303 | 49M-0301, 49M-0302 | Radio Difusora Nacional de Nicaragua, 5945 kHz. The licensed Shortwave Radio Audio Archive copy is kept (December 2026). |
 
 ## Held compilations and multi-station files
 
@@ -69,7 +71,7 @@ The full list of the out-of-era 49 m rows (76 on October 20; 46 after the Novemb
   - 49M-0307, ship in international waters
 - **No country for the map.** These recordings are tunable, but the reveal map will say "Transmitter country not established":
   - 49M-0026, 0288, 0321, 0326 (clandestine)
-  - 49M-0293 and 49M-0301 (country "Not stated", Nicaragua named only as the target)
+  - 49M-0294 and 49M-0303 (country "Not stated", Nicaragua named only as the target)
   - 49M-0307 (international waters)
   - 90M-0034 (unidentified)
 - **Rights:** 117 of 125 tunable 90 m rows and about 240 of 261 tunable 49 m rows give no rights statement. That's the same position as 60 m, so the receiver stays private.

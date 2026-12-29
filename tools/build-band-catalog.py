@@ -18,6 +18,8 @@ from pathlib import Path
 import openpyxl
 
 ROOT = Path(__file__).resolve().parent.parent
+# Licensed copies kept over unlicensed uploads of the same recording (December 2026).
+PREFER_KEEP = {"49M-0294", "49M-0303"}
 SRC = ROOT / "data" / "bands"
 APP = ROOT / "app" / "heritage-h60"
 
@@ -206,9 +208,10 @@ def build(band, cfg):
         if len(members) < 2:
             continue
         def rank(x):
-            # Working link first, then the longest copy (an excerpt never
+            # Preferred licensed copy first, then a working link, then the longest copy (an excerpt never
             # replaces the full recording), then the stronger evidence.
-            return (0 if not str(by_id[x["inventoryId"]].get("Audio link check") or "").startswith("Fails") else 1,
+            return (0 if x["inventoryId"] in PREFER_KEEP else 1,
+                    0 if not str(by_id[x["inventoryId"]].get("Audio link check") or "").startswith("Fails") else 1,
                     -seconds(x["duration"]),
                     CONF_RANK.get(str(x["confidence"]).split(" ")[0], 3),
                     CERT_RANK.get(x["certainty"], 5),

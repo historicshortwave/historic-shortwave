@@ -67,6 +67,10 @@ OVERRIDES = {
     # SRAA post (third person) under the byline Richard Langley; it gives the reception place (Hanwell, New Brunswick)
     # and receiver but does not say who recorded it. Credit added 2026-11-29 at Bill's request.
     (49, "49M-0076"): ("Shared by Richard Langley via the Shortwave Radio Audio Archive", "SRAA post byline Richard Langley; the post does not name the recordist"),
+    # La Galena del Sur item: the creator field names Horacio Nigro Geolkiewsky, and the Spanish description says the
+    # recording comes from a Grupo DX del Uruguay DXpedition at Jaureguiberry. Credit added December 2026 at Bill's request.
+    (60, "412"): ("Shared by Horacio Nigro Geolkiewsky (La Galena del Sur), from a Grupo DX del Uruguay DXpedition",
+                  "creator field names Horacio Nigro Geolkiewsky/La Galena del Sur; item description says the recording comes from a Grupo DX del Uruguay DXpedition"),
     # Uploader-only item, no creator.
     (49, "49M-0074"): ("Recordist not named by the source", "Archive.org item uploaded by La Galena del Sur; no creator"),
 }
@@ -131,8 +135,8 @@ def credit_for(band, r):
     key = (int(band[:2]), str(r["inventoryId"]))
     if key in OVERRIDES:
         line, basis = OVERRIDES[key]
-    if key == (49, "49M-0076"):
-        via = "Archive.org"  # The credit already names the contributing archive.
+    if key in ((49, "49M-0076"), (60, "412")):
+        via = "Archive.org"  # The credit already names the contributing archive or collection.
     if not line:
         cleaned = clean_catalog_recordist(r.get("recordist"))
         if cleaned:
@@ -154,9 +158,9 @@ for f, band in [("full-inventory.json", "60m"), ("band-90m.json", "90m"), ("band
         credits[r["id"]] = c
         counts[c["credit"]] = counts.get(c["credit"], 0) + 1
 tunable = len(credits)
-# 709 before the 2026-11-27 era extension to 1992 (60 m 323, 90 m 125, 49 m 261); now 384 + 154 + 295.
-if tunable != 833:
-    sys.exit(f"expected 833 tunable credits, got {tunable}")
+# 709 before the 2026-11-27 era extension to 1992 (60 m 323, 90 m 125, 49 m 261); now 386 + 154 + 295 (two 60 m rows added December 2026).
+if tunable != 835:
+    sys.exit(f"expected 835 tunable credits, got {tunable}")
 # The frozen 60 m baseline can include records held in the full catalog (for example ID 24); credit those too.
 pilot = json.loads((app / "pilot.json").read_text())["recordings"]
 for r in pilot:

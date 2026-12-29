@@ -57,6 +57,6 @@ for (const [band, e] of Object.entries(expected)) {
 }
 // The 60 m catalog (349 entries, 323 tunable before the 2026-11-27 era extension to 1992).
 const f60 = load('app/heritage-h60/full-inventory.json');
-assert.equal(f60.recordings.length, 410); assert.equal(f60.counts.tunable, 384);
+assert.equal(f60.recordings.length, 412); assert.equal(f60.counts.tunable, 386);
 assert.equal(f60.dialMinHz, 4700000); assert.equal(f60.dialMaxHz, 5085000);
-console.log(JSON.stringify({passed: true, ...summary, '60m': {total: 410, tunable: 384}}));
+console.log(JSON.stringify({passed: true, ...summary, '60m': {total: 412, tunable: 386}}));
